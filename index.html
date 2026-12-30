@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08080a" />
+  <meta name="description" content="Entrenamiento personalizado, clases grupales, workshops y orientación de salud con Experiencia Indómita." />
   <title>Experiencia Indómita | @dany.el.trainer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6b00'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='34' font-family='Arial' font-weight='900' fill='%2308080a'%3EDI%3C/text%3E%3C/svg%3E" />
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
   <style>
     :root {
       --bg: #08080a;
@@ -164,7 +167,7 @@
   <div class="wrap">
     <section class="hero">
       <div class="avatar-ring">
-        <img id="profile-img" src="https://ui-avatars.com/api/?name=Dany+Indomita&background=121216&color=ff6b00&size=256" alt="Daniel Henriquez - Experiencia Indómita" />
+        <img id="profile-img" src="https://ui-avatars.com/api/?name=Dany+Indomita&background=121216&color=ff6b00&size=256" alt="Daniel Henriquez - Experiencia Indómita" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22%3E%3Crect width=%22256%22 height=%22256%22 fill=%22%23121216%22/%3E%3Ctext x=%22128%22 y=%22167%22 text-anchor=%22middle%22 font-size=%2296%22 font-family=%22Arial%22 font-weight=%22900%22 fill=%22%23ff6b00%22%3EDI%3C/text%3E%3C/svg%3E';" />
       </div>
       <h1 class="comic-title">Experiencia Indómita</h1>
       <div class="tag">@dany.el.trainer · Dominio Corporal &amp; Entrenamiento Personalizado</div>
@@ -727,6 +730,25 @@
       return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[¿?¡!.,;:()]/g, ' ').replace(/(.)\1+/g, '$1').replace(/\s+/g, ' ').trim();
     }
 
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      })[char]);
+    }
+
+    function readLocalObject(key) {
+      try {
+        const value = JSON.parse(localStorage.getItem(key) || '{}');
+        return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+      } catch {
+        return {};
+      }
+    }
+
     function clp(n) { return '$' + Math.round(n).toLocaleString('es-CL'); }
 
     // Fórmula solicitada: para 2x y 3x aplica valor clase menos 0.1 (10%) del valor clase
@@ -809,12 +831,13 @@
       const skills = ['sk-push','sk-sq','sk-pistol','sk-pull','sk-jump'].map(id => +document.getElementById(id).value);
       const avg = skills.reduce((a,b) => a+b, 0) / skills.length;
       const rec = time === 'fixed' ? 'Online Sincrónico' : 'Online Asincrónico (tu mejor opción)';
+      const planName = time === 'fixed' ? 'Personalizado Online Sincrónico' : 'Personalizado Online Asincrónico';
       const reason = time === 'flex'
         ? 'Necesitas autonomía horaria y hasta 4 días/semana sin subir el valor.'
         : 'Tienes bloques fijos y aprovechas corrección en vivo (hasta 3x/sem).';
       const out = document.getElementById('q-result');
       out.style.display = 'block';
-      out.innerHTML = `<strong>Sugerencia: ${rec}</strong><p class="muted" style="margin-top:6px;">${reason} Base técnica actual: ${avg < 0.8 ? 'en construcción (prioriza método antes que fallo)' : 'intermedia/avanzada'}. Contexto: ${exp}.</p><button class="btn btn-orange" style="margin-top:8px;" onclick="openInquiry('${rec}')">Tomar este plan</button>`;
+      out.innerHTML = `<strong>Sugerencia: ${rec}</strong><p class="muted" style="margin-top:6px;">${reason} Base técnica actual: ${avg < 0.8 ? 'en construcción (prioriza método antes que fallo)' : 'intermedia/avanzada'}. Contexto: ${escapeHtml(exp)}.</p><button class="btn btn-orange" style="margin-top:8px;" onclick="openInquiry('${planName}')">Tomar este plan</button>`;
     }
 
     function syncWeight(val) { localStorage.setItem('indomita_weight', val); }
@@ -867,7 +890,7 @@
     }
 
     function renderRoutine() {
-      const saved = JSON.parse(localStorage.getItem('indomita_basic_routine') || '{}');
+      const saved = readLocalObject('indomita_basic_routine');
       document.getElementById('routine-body').innerHTML = ROUTINE_ROWS.map((row, ri) => {
         const [ex, ...weeks] = row;
         return `<tr>
@@ -883,7 +906,7 @@
       }).join('');
     }
     function saveRoutine(k, v) {
-      const saved = JSON.parse(localStorage.getItem('indomita_basic_routine') || '{}');
+      const saved = readLocalObject('indomita_basic_routine');
       saved[k] = v;
       localStorage.setItem('indomita_basic_routine', JSON.stringify(saved));
     }
@@ -898,7 +921,7 @@
       const q = inp.value.trim();
       if (!q) return;
       const box = document.getElementById('chat');
-      box.innerHTML += `<div class="msg user">${q}</div>`;
+      box.insertAdjacentHTML('beforeend', `<div class="msg user">${escapeHtml(q)}</div>`);
       inp.value = '';
       const n = norm(q);
 
@@ -906,7 +929,7 @@
       const freq = extractFrequency(n);
       const disc = extractDiscipline(n);
       const asksAsinc = /asincron/.test(n);
-      const asksSinc = /sincron|meet|vivo/.test(n);
+      const asksSinc = /sincron|meet|clases? en vivo|sesiones? en vivo/.test(n);
       const asksOnline = /online|remoto|distancia/.test(n) || asksAsinc || asksSinc;
       const asksPres = /presencial|domicilio|casa|terreno|en persona/.test(n);
 
