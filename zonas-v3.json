@@ -1,0 +1,397 @@
+{
+  "meta": {
+    "marca": "Experiencia Indómita",
+    "version": "3.0",
+    "nota_privada": "Referencia general: El Bosque / altura del 29 de Gran Avenida para Home Gym."
+  },
+  "zonas": [
+    {
+      "id": "el_bosque",
+      "nombre": "El Bosque",
+      "sector": "Base operativa",
+      "medio": "Base",
+      "extra": 0,
+      "extra_label": "$0",
+      "tier": "dentro",
+      "aliases": [
+        "el bosque",
+        "bosque",
+        "santa laura",
+        "paradero 29",
+        "p29",
+        "gran avenida 29",
+        "altura 29"
+      ]
+    },
+    {
+      "id": "san_miguel",
+      "nombre": "San Miguel",
+      "sector": "Hasta límite ciclable",
+      "medio": "Bicicleta",
+      "extra": 2000,
+      "extra_label": "$2.000",
+      "tier": "dentro",
+      "aliases": [
+        "san miguel",
+        "smiguel",
+        "el llano",
+        "lo vial",
+        "departamental"
+      ]
+    },
+    {
+      "id": "san_bernardo_plaza",
+      "nombre": "San Bernardo (Plaza / alrededores)",
+      "sector": "Casco central",
+      "medio": "Bicicleta",
+      "extra": 2000,
+      "extra_label": "$2.000",
+      "tier": "dentro",
+      "aliases": [
+        "san bernardo",
+        "san bdo",
+        "sn bernardo",
+        "plaza san bernardo",
+        "centro san bernardo"
+      ]
+    },
+    {
+      "id": "san_bernardo_nos",
+      "nombre": "San Bernardo (Nos / sectores lejanos)",
+      "sector": "Extendido",
+      "medio": "Traslado",
+      "extra": 3000,
+      "extra_label": "$3.000",
+      "tier": "dentro",
+      "aliases": [
+        "nos",
+        "mall plaza sur",
+        "plaza sur",
+        "nos san bernardo"
+      ]
+    },
+    {
+      "id": "la_cisterna_cerca",
+      "nombre": "La Cisterna (Gran Av. 1–2 km)",
+      "sector": "Cercanía eje Gran Avenida",
+      "medio": "Traslado",
+      "extra": 2000,
+      "extra_label": "$2.000",
+      "tier": "dentro",
+      "aliases": [
+        "la cisterna",
+        "cisterna",
+        "metro la cisterna",
+        "intermodal"
+      ]
+    },
+    {
+      "id": "la_cisterna_lejos",
+      "nombre": "La Cisterna (>2 km Gran Av.)",
+      "sector": "Alejado del eje",
+      "medio": "Traslado",
+      "extra": 3000,
+      "extra_label": "$3.000",
+      "tier": "dentro",
+      "aliases": [
+        "cisterna lejos",
+        "la cisterna poniente",
+        "la cisterna oriente"
+      ]
+    },
+    {
+      "id": "metro_el_parron",
+      "nombre": "Metro El Parrón (1–2 km)",
+      "sector": "Radio estación",
+      "medio": "Metro",
+      "extra": 2000,
+      "extra_label": "$2.000",
+      "tier": "dentro",
+      "aliases": [
+        "el parron",
+        "parron",
+        "metro el parron",
+        "metro parron"
+      ]
+    },
+    {
+      "id": "san_ramon",
+      "nombre": "San Ramón",
+      "sector": "Comuna vecina",
+      "medio": "Traslado",
+      "extra": 3000,
+      "extra_label": "$3.000",
+      "tier": "dentro",
+      "aliases": [
+        "san ramon",
+        "sn ramon",
+        "sramon"
+      ]
+    },
+    {
+      "id": "la_pintana_general",
+      "nombre": "La Pintana (general)",
+      "sector": "Resto de la comuna",
+      "medio": "Traslado",
+      "extra": 3000,
+      "extra_label": "$3.000",
+      "tier": "dentro",
+      "aliases": [
+        "la pintana",
+        "pintana",
+        "santa rosa la pintana"
+      ]
+    },
+    {
+      "id": "la_pintana_dificil",
+      "nombre": "La Pintana (Lo Blanco / El Mariscal)",
+      "sector": "Acceso difícil / a trasmano",
+      "medio": "Traslado especial",
+      "extra": 5000,
+      "extra_label": "$5.000",
+      "tier": "dentro",
+      "aliases": [
+        "lo blanco",
+        "el mariscal",
+        "mariscal",
+        "la pintana lo blanco"
+      ]
+    },
+    {
+      "id": "puente_alto_gabriela",
+      "nombre": "Puente Alto (Gabriela/Acceso Sur – Gabriela/Vicuña)",
+      "sector": "Tramo acotado",
+      "medio": "Traslado",
+      "extra": 5000,
+      "extra_label": "$5.000",
+      "tier": "dentro",
+      "aliases": [
+        "puente alto",
+        "pte alto",
+        "gabriela",
+        "acceso sur",
+        "vicuna mackenna gabriela"
+      ]
+    },
+    {
+      "id": "san_joaquin_santa_rosa",
+      "nombre": "San Joaquín (Santa Rosa 1–2 km)",
+      "sector": "Tramo sur-oriente",
+      "medio": "Traslado",
+      "extra": 4000,
+      "extra_label": "$4.000",
+      "tier": "dentro",
+      "aliases": [
+        "san joaquin santa rosa",
+        "santa rosa san joaquin"
+      ]
+    },
+    {
+      "id": "metro_san_joaquin",
+      "nombre": "Metro San Joaquín (1–2 km)",
+      "sector": "Radio estación",
+      "medio": "Metro",
+      "extra": 3000,
+      "extra_label": "$3.000",
+      "tier": "dentro",
+      "aliases": [
+        "metro san joaquin",
+        "san joaquin",
+        "sn joaquin"
+      ]
+    },
+    {
+      "id": "lo_espejo_muni",
+      "nombre": "Lo Espejo (Municipalidad 1–2 km)",
+      "sector": "Entorno cívico",
+      "medio": "Traslado",
+      "extra": 3000,
+      "extra_label": "$3.000",
+      "tier": "dentro",
+      "aliases": [
+        "lo espejo municipalidad",
+        "muni lo espejo",
+        "plaza san lucas",
+        "lo espejo"
+      ]
+    },
+    {
+      "id": "lo_espejo_jmc",
+      "nombre": "Lo Espejo (José María Caro / otros sectores)",
+      "sector": "Otros sectores",
+      "medio": "Traslado",
+      "extra": 4000,
+      "extra_label": "$4.000",
+      "tier": "dentro",
+      "aliases": [
+        "jose maria caro",
+        "maria caro",
+        "la caro",
+        "jmc",
+        "lo espejo caro"
+      ]
+    },
+    {
+      "id": "quinta_normal",
+      "nombre": "Quinta Normal (Metro 1–2 km)",
+      "sector": "Radio estación",
+      "medio": "Metro",
+      "extra": 3000,
+      "extra_label": "$3.000",
+      "tier": "dentro",
+      "aliases": [
+        "quinta normal",
+        "qta normal",
+        "metro quinta normal",
+        "parque quinta normal"
+      ]
+    },
+    {
+      "id": "metro_bustamante",
+      "nombre": "Metro Parque Bustamante (1–2 km)",
+      "sector": "Radio estación",
+      "medio": "Metro",
+      "extra": 3000,
+      "extra_label": "$3.000",
+      "tier": "dentro",
+      "aliases": [
+        "parque bustamante",
+        "bustamante",
+        "metro bustamante"
+      ]
+    },
+    {
+      "id": "santiago_centro",
+      "nombre": "Santiago Centro",
+      "sector": "Evaluar tramo exacto",
+      "medio": "Metro / Por confirmar",
+      "extra": null,
+      "extra_label": "Por confirmar",
+      "tier": "ampliada",
+      "aliases": [
+        "santiago centro",
+        "stgo centro",
+        "centro",
+        "metro santa lucia",
+        "metro universidad de chile",
+        "metro moneda",
+        "plaza de armas"
+      ]
+    },
+    {
+      "id": "pac",
+      "nombre": "Pedro Aguirre Cerda",
+      "sector": "Evaluar tramo exacto",
+      "medio": "Traslado / Por confirmar",
+      "extra": null,
+      "extra_label": "Por confirmar",
+      "tier": "ampliada",
+      "aliases": [
+        "pedro aguirre cerda",
+        "pac",
+        "lo valledor",
+        "la victoria"
+      ]
+    },
+    {
+      "id": "cerrillos",
+      "nombre": "Cerrillos",
+      "sector": "Evaluar tramo exacto",
+      "medio": "Traslado / Por confirmar",
+      "extra": null,
+      "extra_label": "Por confirmar",
+      "tier": "ampliada",
+      "aliases": [
+        "cerrillos",
+        "metro cerrillos"
+      ]
+    },
+    {
+      "id": "macul",
+      "nombre": "Macul",
+      "sector": "Evaluar tramo exacto",
+      "medio": "Metro / Por confirmar",
+      "extra": null,
+      "extra_label": "Por confirmar",
+      "tier": "ampliada",
+      "aliases": [
+        "macul",
+        "metro macul"
+      ]
+    },
+    {
+      "id": "nunoa",
+      "nombre": "Ñuñoa",
+      "sector": "Evaluar tramo exacto",
+      "medio": "Metro / Por confirmar",
+      "extra": null,
+      "extra_label": "Por confirmar",
+      "tier": "ampliada",
+      "aliases": [
+        "nunoa",
+        "ñuñoa",
+        "plaza nunoa",
+        "metro irarrazaval"
+      ]
+    },
+    {
+      "id": "la_florida",
+      "nombre": "La Florida",
+      "sector": "Evaluar tramo exacto",
+      "medio": "Metro / Por confirmar",
+      "extra": null,
+      "extra_label": "Por confirmar",
+      "tier": "ampliada",
+      "aliases": [
+        "la florida",
+        "florida",
+        "bellavista la florida",
+        "vicuna mackenna"
+      ]
+    },
+    {
+      "id": "maipu",
+      "nombre": "Maipú",
+      "sector": "Fuera de radio habitual",
+      "medio": "Evaluar traslado / Online",
+      "extra": null,
+      "extra_label": "Por confirmar",
+      "tier": "ampliada",
+      "aliases": [
+        "maipu",
+        "maipú",
+        "plaza maipu"
+      ]
+    },
+    {
+      "id": "providencia",
+      "nombre": "Providencia",
+      "sector": "Fuera de radio habitual",
+      "medio": "Metro / Por confirmar",
+      "extra": null,
+      "extra_label": "Por confirmar",
+      "tier": "ampliada",
+      "aliases": [
+        "providencia",
+        "metro baquedano",
+        "tobalaba",
+        "pedro de valdivia"
+      ]
+    },
+    {
+      "id": "las_condes",
+      "nombre": "Las Condes",
+      "sector": "Fuera de radio habitual",
+      "medio": "Online recomendado / Cotizar",
+      "extra": null,
+      "extra_label": "Por confirmar",
+      "tier": "ampliada",
+      "aliases": [
+        "las condes",
+        "escuela militar",
+        "manquehue",
+        "los dominicos"
+      ]
+    }
+  ]
+}
