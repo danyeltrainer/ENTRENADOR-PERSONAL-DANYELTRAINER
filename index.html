@@ -1,760 +1,991 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <title>Daniel Henriquez | Experiencia Indómita</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experiencia Indómita | @dany.el.trainer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
   <style>
-    /* VARIABLES Y RESET */
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Inter', sans-serif; background: #0a0c12; color: #eef2ff; scroll-behavior: smooth; line-height: 1.5; padding-top: 60px; }
-    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
-    .section { padding: 70px 0; border-bottom: 1px solid #1a1e2c; }
-    .bg-light { background: #11141f; }
-    .bg-dark-soft { background: #05070c; color: #e0e4f0; }
-    .text-center { text-align: center; }
-    
-    /* MARCA DE AGUA PARA PANTAZOS */
-    .watermark {
-      font-size: 0.7rem; color: rgba(255, 255, 255, 0.25); text-align: right;
-      margin-top: 14px; letter-spacing: 0.5px; font-weight: 500;
-      border-top: 1px dashed rgba(255,255,255,0.08); padding-top: 6px;
+    :root {
+      --bg: #08080a;
+      --surface: #121216;
+      --surface-2: #1c1917;
+      --orange: #ff6b00;
+      --orange-bright: #ff8c1a;
+      --red: #e52e2e;
+      --amber: #ffb84d;
+      --text: #fff7ed;
+      --muted: #b8a89d;
+      --border: rgba(255, 107, 0, 0.28);
+      --border-soft: rgba(255, 255, 255, 0.12);
     }
-
-    /* NAVEGACIÓN SUPERIOR */
-    .top-nav { position: fixed; top: 0; left: 0; right: 0; background: rgba(10, 12, 18, 0.95); backdrop-filter: blur(10px); z-index: 1000; display: flex; overflow-x: auto; border-bottom: 1px solid #2a2e3f; padding: 0 12px; }
-    .top-nav::-webkit-scrollbar { display: none; }
-    .top-nav a { color: #eef2ff; text-decoration: none; padding: 18px 16px; font-weight: 600; font-size: 0.9rem; white-space: nowrap; border-bottom: 2px solid transparent; transition: 0.2s; }
-    .top-nav a:hover, .top-nav a.highlight { color: #00f0ff; border-bottom: 2px solid #00f0ff; }
-    .top-nav a.school-link { color: #ff00cc; }
-
-    /* BOTONES */
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; padding: 12px 28px; border-radius: 40px; transition: all 0.2s ease; text-decoration: none; font-size: 0.95rem; border: none; cursor: pointer; }
-    .btn-primary { background: #00f0ff; color: #0a0c12; box-shadow: 0 0 8px rgba(0,240,255,0.5); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 14px #00f0ff; }
-    .btn-outline { background: transparent; border: 1.5px solid #00f0ff; color: #00f0ff; }
-    .btn-whatsapp { background: #25D366; color: white; box-shadow: 0 4px 10px rgba(37,211,102,0.3); }
-    .btn-block { width: 100%; justify-content: center; }
-
-    /* TIPOGRAFÍA Y CITAS */
-    h1, h2, h3 { font-weight: 800; line-height: 1.2; }
-    h2 { font-size: 2rem; margin-bottom: 1rem; letter-spacing: -0.02em; }
-    .section-subhead { font-size: 1.1rem; color: #9ca3af; margin-bottom: 2.5rem; }
-    
-    .quote-divider { padding: 50px 20px; text-align: center; font-size: 1.3rem; font-style: italic; color: #00f0ff; font-weight: 600; line-height: 1.6; background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.05), transparent); border-top: 1px dashed #1a1e2c; border-bottom: 1px dashed #1a1e2c; }
-    .quote-divider span { color: #ff00cc; }
-
-    /* GRILLES Y TARJETAS */
-    .grid-auto { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 32px; }
-    .grid-2cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
-    .service-card { background: #0f121c; border-radius: 32px; padding: 28px 24px; border: 1px solid #2a2e3f; display: flex; flex-direction: column; }
-    .price { font-size: 2rem; font-weight: 800; margin: 16px 0 8px; color: #fff; }
-    .price small { font-size: 0.9rem; font-weight: 500; color: #9ca3af; }
-    .feature-list { list-style: none; margin: 20px 0 24px; flex-grow: 1; }
-    .feature-list li { margin-bottom: 12px; display: flex; align-items: flex-start; gap: 12px; font-size: 0.9rem; }
-    .feature-list i { color: #00f0ff; margin-top: 4px; }
-
-    /* FORMULARIOS CALCULADORAS */
-    .calc-card { background: #1a1e2c; border-radius: 24px; padding: 24px; border: 1px solid #2a2e3f; }
-    .form-group { margin-bottom: 16px; }
-    .form-group label { display: block; margin-bottom: 8px; font-size: 0.9rem; color: #9ca3af; }
-    .form-control { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #2a2e3f; background: #0f121c; color: white; font-family: 'Inter'; font-size: 1rem; }
-    .form-control:focus { outline: 1px solid #00f0ff; }
-    .calc-result { margin-top: 20px; padding: 16px; background: #0a0c12; border-radius: 12px; text-align: center; font-size: 1.1rem; color: #eef2ff; border: 1px solid #00f0ff; }
-
-    /* GRAFICO GASTO ENERGETICO */
-    .energy-chart-wrapper { background: #1a1e2c; padding: 24px; border-radius: 24px; margin: 30px 0; border: 1px solid #2a2e3f; }
-    .energy-bar-container { display: flex; width: 100%; height: 40px; border-radius: 20px; overflow: hidden; margin-bottom: 16px; }
-    .energy-segment { display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.8rem; color: #000; transition: width 0.5s ease; }
-    .energy-legend { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; font-size: 0.85rem; }
-    .legend-item { display: flex; align-items: center; gap: 6px; }
-    .legend-color { width: 12px; height: 12px; border-radius: 3px; }
-
-    /* TABLA RIR/EPSE */
-    .rpe-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 0.9rem; }
-    .rpe-table th { background: #2a2e3f; color: #fff; padding: 10px; text-align: left; }
-    .rpe-table td { padding: 10px; border-bottom: 1px solid #2a2e3f; }
-    .rpe-table tr:hover { background: #0f121c; }
-
-    /* ANIMACIONES Y DESPLEGABLES */
-    .toggle-content { display: none; margin-top: 24px; animation: fadeIn 0.4s ease; text-align: left; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
-    .bio-card { background: #1a1e2c; border-radius: 24px; padding: 24px; border-left: 4px solid #00f0ff; }
-
-    .hero { padding: 60px 0 40px; text-align: center; }
-    .hero h1 { font-size: 2.8rem; margin-bottom: 1rem; }
-    
-    .floating-wa { position: fixed; bottom: 28px; right: 28px; background: #25D366; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.3); z-index: 99; transition: 0.2s; text-decoration: none; color: white; }
-    .floating-wa:hover { transform: scale(1.05); }
-    .floating-wa i { color: white; font-size: 28px; }
-
-    @media (max-width: 860px) { .grid-2cols { grid-template-columns: 1fr; } .hero h1 { font-size: 2.2rem; } .energy-segment span { display: none; } }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 107, 0, 0.2), transparent 36%),
+        radial-gradient(circle at 88% 16%, rgba(229, 46, 46, 0.18), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 20px 16px; }
+    .comic-title {
+      font-family: 'Bangers', cursive;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-shadow: 3px 3px 0px #000, -1px -1px 0px #000;
+    }
+    .hero {
+      border-radius: 26px;
+      padding: 28px 20px;
+      background: linear-gradient(155deg, #191412, #0b0a0c);
+      border: 2px solid var(--orange);
+      box-shadow: 8px 8px 0px rgba(255, 107, 0, 0.28);
+      text-align: center;
+    }
+    .avatar-ring {
+      width: 112px; height: 112px; margin: 0 auto 14px; border-radius: 50%;
+      padding: 4px; background: linear-gradient(135deg, var(--orange), var(--red));
+      box-shadow: 0 0 28px rgba(255, 107, 0, 0.45);
+    }
+    .avatar-ring img {
+      width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #0b0a0c;
+    }
+    h1.comic-title { font-size: clamp(2.5rem, 6vw, 3.6rem); color: #fff; }
+    .tag { color: var(--orange-bright); font-weight: 800; font-size: 0.94rem; margin: 6px 0 12px; letter-spacing: 0.02em; }
+    .hero-copy { max-width: 720px; margin: 0 auto 20px; color: #f1e6dc; font-size: 0.98rem; line-height: 1.5; }
+    .what-title { font-family: 'Bangers', cursive; font-size: 1.75rem; letter-spacing: 0.04em; margin-bottom: 12px; color: var(--orange-bright); text-shadow: 2px 2px 0 #000; }
+    .primary-hub {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px; margin-bottom: 14px;
+    }
+    .hero-btn {
+      padding: 18px 16px; border-radius: 18px; border: 2px solid rgba(255, 255, 255, 0.18);
+      background: linear-gradient(145deg, #211a17, #120e0d); color: #fff;
+      font-weight: 800; font-size: 1.02rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 4px 4px 0px #000;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .hero-btn:hover, .hero-btn.active {
+      transform: translate(-2px, -2px); border-color: var(--orange);
+      box-shadow: 6px 6px 0px var(--orange);
+    }
+    .hero-btn.featured {
+      border-color: var(--orange);
+      background: linear-gradient(145deg, rgba(255, 107, 0, 0.3), rgba(229, 46, 46, 0.22));
+    }
+    .secondary-hub { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .chip-btn {
+      padding: 9px 14px; border-radius: 999px; border: 1px solid var(--border-soft);
+      background: var(--surface-2); color: var(--text); font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    }
+    .chip-btn.active { background: var(--orange); color: #0a0908; border-color: var(--orange); }
+    .view { display: none; margin-top: 20px; }
+    .view.active { display: block; animation: pop 0.2s ease; }
+    @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border-soft); border-radius: 22px;
+      padding: 22px; margin-bottom: 16px;
+    }
+    .card-accent {
+      border: 2px solid var(--orange);
+      box-shadow: 5px 5px 0px rgba(255, 107, 0, 0.22);
+    }
+    h2.comic-title { font-size: 2rem; color: var(--orange-bright); margin-bottom: 8px; }
+    h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; margin-bottom: 6px; color: #fff; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .muted { color: var(--muted); font-size: 0.92rem; line-height: 1.48; }
+    .price { font-size: 1.45rem; font-weight: 800; color: var(--orange-bright); margin: 8px 0; }
+    .pill {
+      display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+      background: rgba(255, 107, 0, 0.2); color: var(--amber); border: 1px solid rgba(255,107,0,0.4); margin-bottom: 8px;
+    }
+    .pill-red { background: rgba(229, 46, 46, 0.22); color: #ff9a9a; border-color: rgba(229,46,46,0.45); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 16px; border-radius: 12px; border: none; font-weight: 800;
+      cursor: pointer; text-decoration: none; font-size: 0.92rem;
+    }
+    .btn-orange { background: var(--orange); color: #0b0a09; box-shadow: 3px 3px 0 #000; }
+    .btn-orange:hover { background: var(--orange-bright); }
+    .btn-wa { background: #25D366; color: #07190e; }
+    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .input, select {
+      width: 100%; padding: 11px 12px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.18); background: #0a0909; color: #fff; font-family: inherit;
+    }
+    .shot-card {
+      border-radius: 20px; padding: 18px;
+      background: linear-gradient(160deg, #1f1613, #0e0c0b);
+      border: 2px solid var(--orange);
+      box-shadow: 4px 4px 0px #000;
+    }
+    .shot-card h4 { font-family: 'Bangers', cursive; letter-spacing: 0.04em; color: var(--orange-bright); margin-bottom: 8px; font-size: 1.35rem; }
+    .shot-card p { font-size: 0.92rem; color: #f6e9df; margin-bottom: 18px; }
+    .watermark {
+      font-size: 0.76rem; color: rgba(255,237,213,0.72);
+      border-top: 1px dashed rgba(255,107,0,0.35); padding-top: 8px; font-weight: 700;
+    }
+    .chat-box {
+      max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 9px;
+      background: #0a0909; border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 10px;
+    }
+    .msg { padding: 10px 13px; border-radius: 14px; max-width: 90%; font-size: 0.92rem; line-height: 1.45; }
+    .msg.bot { background: #1d1614; border-left: 4px solid var(--orange); align-self: flex-start; }
+    .msg.user { background: rgba(229, 46, 46, 0.25); border-right: 4px solid var(--red); align-self: flex-end; }
+    .quick-prompts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .quick-prompts button {
+      padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(255,107,0,0.12); color: #ffedd5; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 10px; }
+    th, td { padding: 9px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: left; }
+    th { color: var(--orange-bright); }
+    .routine-table th, .routine-table td { border: 1px solid rgba(255,255,255,0.14); padding: 8px 10px; vertical-align: middle; }
+    .routine-table th { background: #1d1614; font-size: 0.82rem; color: var(--orange-bright); }
+    .recipe-card {
+      background: #141110; border: 1px solid var(--border); border-radius: 18px; padding: 16px;
+    }
+    .footer-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(8, 8, 10, 0.96); backdrop-filter: blur(12px);
+      border-top: 2px solid var(--orange); padding: 10px 14px;
+      display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; font-size: 0.84rem; z-index: 40;
+    }
+    .footer-nav a { color: var(--orange-bright); text-decoration: none; font-weight: 700; }
   </style>
 </head>
 <body>
-
-<nav class="top-nav">
-  <a href="#inicio">Inicio</a>
-  <a href="#planes">Planes</a>
-  <a href="#clases-regulares">Talleres Regulares</a>
-  <a href="#herramientas">Herramientas</a>
-  <a href="#habitos-section">Hábitos & Ciencia</a>
-  <a href="#bases" class="highlight">⚠️ Bases y Reglas</a>
-  <a href="#escuela" class="school-link">🎪 Dilo Con Movimiento</a>
-</nav>
-
-<a href="https://wa.me/56935541341?text=Hola%20Daniel!%20Vi%20tu%20web%20y%20quiero%20consultar%20por%20tus%20servicios" class="floating-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
-
-<main id="inicio">
-  <!-- HERO SECTION -->
-  <div class="container hero">
-    <div style="background: #00f0ff22; border: 1px solid #00f0ff; color: #00f0ff; padding: 5px 15px; border-radius: 40px; display: inline-block; margin-bottom: 20px; font-size: 0.9rem;">
-      <i class="fas fa-bolt"></i> Téc. Superior Preparación Física | +10 años
-    </div>
-    <h1>Experiencia Indómita</h1>
-    <h3 style="color:#00f0ff; margin-bottom: 20px; font-weight: 500;">Por Daniel Henriquez</h3>
-    
-    <p style="font-size: 1.15rem; max-width: 800px; margin: 0 auto 20px; color: #cbd5e1; line-height: 1.6;">
-      Bienvenid@. Este es un sistema de entrenamiento que se adecúa a tus necesidades reales, con metodologías fundamentadas en las ciencias de la actividad física. Mi objetivo es darles uso para desarrollar <strong>la versión más indómita de tu persona</strong>.
-    </p>
-    <p style="font-size: 1.3rem; font-weight: 700; color: #ff00cc; margin-bottom: 30px;">
-      "No se espera estar list@ para empezar, se empieza y te vas alistando en el proceso. Estamos aquí para apoyar tus procesos."
-    </p>
-
-    <button onclick="toggleSection('quien-soy')" class="btn btn-outline" style="margin-bottom: 20px;">
-      <i class="fas fa-user"></i> ¿Quién soy?
-    </button>
-
-    <div id="quien-soy" class="toggle-content">
-      <div class="bio-card" style="max-width: 800px; margin: 0 auto;">
-        <h3 style="margin-bottom: 12px;">Sobre mí</h3>
-        <p style="color: #cbd5e1; margin-bottom: 12px;">Soy Técnico Superior en Preparación Física con más de 10 años de experiencia transformando el movimiento y la salud. Especialista en dominio corporal, acrobacias, breakdance y preparación física de alto nivel.</p>
-        <p style="color: #cbd5e1;">Además, soy co-fundador de <strong>"Dilo Con Movimiento"</strong>, una escuela comunitaria de circo urbano. Mi filosofía de trabajo huye de las demostraciones vacías y se centra en <strong>ciencia + experiencia real</strong>.</p>
-        <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
+  <div class="wrap">
+    <section class="hero">
+      <div class="avatar-ring">
+        <img id="profile-img" src="https://ui-avatars.com/api/?name=Dany+Indomita&background=121216&color=ff6b00&size=256" alt="Daniel Henriquez - Experiencia Indómita" />
       </div>
-    </div>
-    
-    <div style="background: #1a1e2c; border-left: 4px solid #25D366; padding: 16px; border-radius: 12px; max-width: 600px; margin: 30px auto; text-align: left;">
-      <h4 style="margin-bottom: 8px; display: flex; align-items: center; gap: 8px;"><i class="fas fa-bullhorn" style="color:#25D366;"></i> Novedades y Horarios Actualizados</h4>
-      <p style="font-size: 0.9rem; color: #9ca3af; margin-bottom: 12px;">Para conocer nuevos talleres o cambios de horario, revisa siempre nuestras comunidades oficiales.</p>
-      <a href="https://chat.whatsapp.com/Fv0KSE9euwkBzCTHk4KdpT" target="_blank" style="color: #25D366; text-decoration: none; font-weight: bold; font-size: 0.9rem;"><i class="fab fa-whatsapp"></i> Únete al grupo de WhatsApp</a>
-    </div>
-  </div>
-
-  <div class="quote-divider">
-    "Domina la fuerza, flexibilidad, habilidad y destrezas para la vida diaria,<br><span>y mejora tu calidad de vida.</span>"
-  </div>
-
-  <!-- PLANES Y PRECIOS -->
-  <div id="planes" class="section">
-    <div class="container">
-      <div class="text-center"><h2>Planes de Entrenamiento Personalizados</h2></div>
-      
-      <div id="datos-contacto-box" style="background: #1a1e2c; border: 1px solid #00f0ff; padding: 24px; border-radius: 20px; max-width: 700px; margin: 0 auto 30px; text-align: left; box-shadow: 0 0 15px rgba(0,240,255,0.1);">
-        <h3 style="margin-bottom: 12px; color: #00f0ff;"><i class="fas fa-rocket"></i> Paso 1: Ingresa tus datos</h3>
-        <p style="font-size: 0.9rem; color: #9ca3af; margin-bottom: 16px;">Escribe tu nombre y comuna para agilizar el proceso y calcular distancias. Luego, elige tu plan abajo.</p>
-        <div style="display:flex; gap:16px; flex-wrap: wrap;">
-          <input type="text" id="cliente-nombre" class="form-control" placeholder="Tu nombre" style="flex:1; min-width: 200px;">
-          <input type="text" id="cliente-comuna" class="form-control" placeholder="Tu comuna (Ej: El Bosque)" style="flex:1; min-width: 200px;">
-        </div>
-        <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-      </div>
-
-      <div style="background: #0f121c; border: 1px dashed #ff00cc; padding: 12px 20px; border-radius: 40px; display: inline-block; margin: 0 auto 30px; text-align: center; width: 100%;">
-        👥 <strong>¿Entrenas en pareja?</strong> Súmalo por solo un <strong>20% adicional</strong> sobre el valor de cualquier plan.
-      </div>
-
-      <div class="grid-auto">
-        <div class="service-card">
-          <h3>💻 Online Asincrónico</h3>
-          <div class="price">$45.000 <small>/ mes</small></div>
-          <ul class="feature-list">
-            <li><i class="fas fa-check"></i> <strong>No son videos grabados de YouTube:</strong> Servicio completo con el mayor estándar de calidad.</li>
-            <li><i class="fas fa-check"></i> <strong>Tu propia planilla personalizada:</strong> Diseñada para que logres autonomía con tus tiempos y no dependas de nadie (tú y tu planilla con rutinas adecuadas a tu persona, espacios y materiales).</li>
-            <li><i class="fas fa-check"></i> Revisión y seguimiento técnico.</li>
-            <li><i class="fas fa-check"></i> Disciplina específica: +$5.000</li>
-          </ul>
-          <button onclick="enviarPlanWhatsApp('Online Asincrónico')" class="btn btn-whatsapp btn-block" style="margin-top: auto;"><i class="fab fa-whatsapp"></i> Lo quiero</button>
-          <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-        </div>
-        <div class="service-card">
-          <h3>📹 Online Sincrónico (En vivo)</h3>
-          <div class="price">$45.000 <small>/ mes (1v/sem)</small></div>
-          <div class="price" style="font-size: 1.5rem;">$85.000 <small>/ mes (2v/sem)</small></div>
-          <ul class="feature-list"><li><i class="fas fa-check"></i> Sesiones por Meet, corrección real</li><li><i class="fas fa-check"></i> Disciplinas incluidas sin costo extra</li></ul>
-          <button onclick="enviarPlanWhatsApp('Online Sincrónico')" class="btn btn-whatsapp btn-block" style="margin-top: auto;"><i class="fab fa-whatsapp"></i> Lo quiero</button>
-          <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-        </div>
-        <div class="service-card">
-          <h3>🏠 Presencial a Domicilio</h3>
-          <div class="price">$55.000 <small>/ mes (1v/sem)</small></div>
-          <div class="price" style="font-size: 1.5rem;">$100.000 <small>/ mes (2v/sem)</small></div>
-          <ul class="feature-list"><li><i class="fas fa-check"></i> Clases 1 a 1 en Santiago</li><li><i class="fas fa-check"></i> Corrección táctil técnica</li></ul>
-          <div style="background: #1a1e2c; padding: 10px; border-radius: 12px; font-size: 0.8rem; color: #9ca3af; margin-bottom: 20px;">
-            🚗 Traslados: El Bosque ($0) / Aledañas (+$2k) / Media dist (+$4k) / Larga dist (+$8k)
-          </div>
-          <button onclick="enviarPlanWhatsApp('Presencial a Domicilio')" class="btn btn-whatsapp btn-block" style="margin-top: auto;"><i class="fab fa-whatsapp"></i> Lo quiero</button>
-          <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SECCIÓN DE CLASES Y TALLERES REGULARES -->
-  <div id="clases-regulares" class="section bg-light">
-    <div class="container">
-      <div class="text-center">
-        <h2>🎪 Clases y Talleres Regulares</h2>
-        <p class="section-subhead">Espacios grupales independientes de los planes personalizados</p>
-      </div>
-
-      <div class="grid-auto">
-        <div class="service-card" style="border-color: #00f0ff;">
-          <h3>🌿 Taller de Calistenia</h3>
-          <p style="font-size: 0.85rem; color: #00f0ff; font-weight: 600; margin-top: 4px;">Colaboración Municipal · Gratuito</p>
-          <ul class="feature-list" style="margin-top: 16px;">
-            <li><i class="fas fa-calendar-alt"></i> Lunes y Miércoles 18:00 a 19:30 hrs</li>
-            <li><i class="fas fa-map-marker-alt"></i> Pedro Lira 9915, Lo Espejo</li>
-            <li><i class="fas fa-info-circle"></i> Enfoque en salud, fuerza y acondicionamiento al aire libre.</li>
-          </ul>
-          <button onclick="enviarTallerWhatsApp('Taller de Calistenia (Lo Espejo)')" class="btn btn-whatsapp btn-block" style="margin-top: auto;"><i class="fab fa-whatsapp"></i> Inscribirme al Taller</button>
-          <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-        </div>
-
-        <div class="service-card" style="border-color: #ff00cc;">
-          <h3>🎪 Taller de Circo Urbano</h3>
-          <p style="font-size: 0.85rem; color: #ff00cc; font-weight: 600; margin-top: 4px;">Municipal · Gratuito (Infancias y Adolescentes)</p>
-          <ul class="feature-list" style="margin-top: 16px;">
-            <li><i class="fas fa-calendar-alt"></i> Jueves 17:30 a 19:30 hrs</li>
-            <li><i class="fas fa-map-marker-alt"></i> Portales 1095, El Bosque</li>
-            <li><i class="fas fa-info-circle"></i> Expresión, movimiento y desarrollo psicomotor.</li>
-          </ul>
-          <button onclick="enviarTallerWhatsApp('Taller de Circo Urbano (El Bosque)')" class="btn btn-whatsapp btn-block" style="margin-top: auto;"><i class="fab fa-whatsapp"></i> Inscribirme al Taller</button>
-          <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-        </div>
-
-        <div class="service-card" style="border-color: #ffaa66;">
-          <h3>⚡ Taller de Breaking</h3>
-          <p style="font-size: 0.85rem; color: #ffaa66; font-weight: 600; margin-top: 4px;">Breakdance & Cultura Urbana</p>
-          <ul class="feature-list" style="margin-top: 16px;">
-            <li><i class="fas fa-calendar-alt"></i> Sábados 11:00 a 14:00 hrs</li>
-            <li><i class="fas fa-map-marker-alt"></i> Portales 1095, El Bosque</li>
-            <li><i class="fas fa-info-circle"></i> Fundamentos, powermoves y expresión corporal física.</li>
-          </ul>
-          <button onclick="enviarTallerWhatsApp('Taller de Breaking (El Bosque)')" class="btn btn-whatsapp btn-block" style="margin-top: auto;"><i class="fab fa-whatsapp"></i> Consultar Breaking</button>
-          <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-        </div>
-
-        <div class="service-card" style="border-color: #00f0ff;">
-          <h3>🤸 Taller de Acrobacias (Integral)</h3>
-          <p style="font-size: 0.85rem; color: #00f0ff; font-weight: 600; margin-top: 4px;">$5.000 clase suelta / $18.000 mensualidad</p>
-          <ul class="feature-list" style="margin-top: 16px;">
-            <li><i class="fas fa-calendar-alt"></i> Sábados 15:00 a 16:30 hrs</li>
-            <li><i class="fas fa-map-marker-alt"></i> Portales 1095, El Bosque</li>
-            <li><i class="fas fa-info-circle"></i> Preacrobáticos, volteretas, handstand, progresiones y consideraciones de seguridad.</li>
-          </ul>
-          <button onclick="enviarTallerWhatsApp('Taller de Acrobacias (El Bosque)')" class="btn btn-whatsapp btn-block" style="margin-top: auto;"><i class="fab fa-whatsapp"></i> Reservar Acrobacias</button>
-          <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="quote-divider">
-    "Mejora tu fuerza y capacidades<br>para lograr un <span>cuerpx disponible</span> para lo que quieras."
-  </div>
-
-  <!-- HERRAMIENTAS / CALCULADORAS -->
-  <div id="herramientas" class="section">
-    <div class="container">
-      <div class="text-center"><h2 style="margin-bottom: 40px;">🛠️ Herramientas de Entrenamiento</h2></div>
-
-      <div class="grid-2cols">
-        <div class="calc-card">
-          <h3>Calculadora de 1RM</h3>
-          <p style="font-size: 0.85rem; color: #9ca3af; margin-bottom: 12px;">Basada en fórmula Epley. Útil para ajustar tus cargas.</p>
-          <div class="form-group">
-            <label>Ejercicio</label>
-            <select id="rm-ejercicio" class="form-control" onchange="toggleBodyweightField()">
-              <option value="standard">Básicos (Sentadilla, Press, Remo, Curl...)</option>
-              <option value="wl">Halterofilia (Clean, Snatch, Jerk)</option>
-              <option value="bw">Dominadas / Dips / Pistol (Requiere peso corporal)</option>
-            </select>
-          </div>
-          <div class="form-group" id="group-bw" style="display: none;">
-            <label>Tu Peso Corporal (kg) <span style="color:#ff00cc; font-size:0.8rem;">*Requerido para este ejercicio</span></label>
-            <input type="number" id="rm-bw" class="form-control" placeholder="Ej: 75">
-          </div>
-          <div style="display:flex; gap:10px;">
-            <div class="form-group" style="flex:1;"><label>Peso externo (kg)</label><input type="number" id="rm-peso" class="form-control" placeholder="Ej: 80"></div>
-            <div class="form-group" style="flex:1;"><label>Reps (Al fallo)</label><input type="number" id="rm-reps" class="form-control" placeholder="Ej: 5"></div>
-          </div>
-          <button onclick="calcularRM()" class="btn btn-primary btn-block">Calcular 1RM</button>
-          <div id="rm-resultado" class="calc-result" style="display:none;"></div>
-          <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-        </div>
-
-        <div class="calc-card">
-          <h3>Calculadora de Macros y Calorías</h3>
-          <p style="font-size: 0.85rem; color: #9ca3af; margin-bottom: 20px;">Estima tu Gasto Energético y distribución.</p>
-          <div style="display:flex; gap:10px;">
-            <div class="form-group" style="flex:1;"><label>Peso (kg)</label><input type="number" id="mac-peso" class="form-control"></div>
-            <div class="form-group" style="flex:1;"><label>Altura (cm)</label><input type="number" id="mac-altura" class="form-control"></div>
-            <div class="form-group" style="flex:1;"><label>Edad</label><input type="number" id="mac-edad" class="form-control"></div>
-          </div>
-          <div class="form-group">
-            <label>Nivel de Actividad</label>
-            <select id="mac-actividad" class="form-control">
-              <option value="1.2">Sedentario</option>
-              <option value="1.375">Ligero (1-3 días/sem)</option>
-              <option value="1.55">Moderado (3-5 días/sem)</option>
-              <option value="1.725">Fuerte (6-7 días/sem)</option>
-            </select>
-          </div>
-          <button onclick="calcularMacros()" class="btn btn-outline btn-block">Calcular Mis Macros</button>
-          <div id="mac-resultado" class="calc-result" style="display:none; font-size: 0.9rem; text-align: left;"></div>
-          <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-        </div>
-      </div>
-
-      <!-- Hidratación -->
-      <div class="calc-card" style="margin-top: 32px; border-color: #00f0ff;">
-        <h3>💧 Calculadora de Hidratación Aproximada</h3>
-        <p style="font-size: 0.85rem; color: #9ca3af; margin-bottom: 20px;">El requerimiento de agua varía según actividad, clima y temperatura. Estima tus necesidades diarias.</p>
-        <div class="grid-2cols">
-          <div>
-            <div class="form-group"><label>Tu Peso (kg)</label><input type="number" id="hid-peso" class="form-control" placeholder="Ej: 75"></div>
-            <div class="form-group"><label>Horas de Actividad Física Hoy</label><input type="number" step="0.5" id="hid-horas" class="form-control" placeholder="Ej: 1.5"></div>
-          </div>
-          <div>
-            <div class="form-group">
-              <label>Temperatura / Época</label>
-              <select id="hid-temp" class="form-control">
-                <option value="1">Frío / Invierno (Menos de 15°C)</option>
-                <option value="1.1">Templado (15°C - 25°C)</option>
-                <option value="1.2">Calor / Verano (Más de 25°C)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Entorno / Clima</label>
-              <select id="hid-clima" class="form-control">
-                <option value="0">Ciudad / Bosque (Humedad normal)</option>
-                <option value="300">Desierto / Altura (Cerro) / Muy seco (+300ml)</option>
-                <option value="500">Playa / Extrema humedad y calor (+500ml)</option>
-              </select>
-            </div>
-          </div>
-        </div>
-        <button onclick="calcularHidratacion()" class="btn btn-primary btn-block" style="margin-top: 10px;">Calcular Agua Diaria</button>
-        <div id="hid-resultado" class="calc-result" style="display:none;"></div>
-        
-        <div id="hid-factores" style="display:none; margin-top: 16px; background: #00f0ff11; padding: 16px; border-radius: 12px; font-size: 0.85rem; text-align: left; border-left: 4px solid #00f0ff;">
-          <strong style="color: #00f0ff;">⚠️ Importante: Esto es solo un aproximado. Tu hidratación real varía muchísimo si:</strong>
-          <ul style="margin-top: 8px; margin-left: 20px; color: #9ca3af;">
-            <li><strong>Digestión y Comidas:</strong> Has comido hace poco o estás digiriendo alimentos pesados (la digestión requiere agua).</li>
-            <li><strong>Alcohol, Drogas o Chatarra:</strong> Consumiste sustancias, comida ultraprocesada o mucho sodio en las últimas horas (exigen más agua para procesarse).</li>
-            <li><strong>Descanso:</strong> Si has dormido mal, tu cuerpo regula peor los líquidos.</li>
-            <li><strong>Frutas y Verduras:</strong> Si comes mucha fruta, ya estás aportando agua a tu organismo.</li>
-          </ul>
-        </div>
-        <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- SECCIÓN DESPLEGABLE: HÁBITOS, CIENCIA Y MOVIMIENTO -->
-  <div id="habitos-section" class="section bg-light">
-    <div class="container text-center">
-      
-      <button onclick="toggleSection('habitos-content')" class="btn btn-primary" style="font-size: 1.2rem; padding: 18px 36px; background: linear-gradient(135deg, #00f0ff, #ff00cc); color: #0a0c12; border: none; box-shadow: 0 0 20px rgba(0,240,255,0.4);">
-        🌱 <span id="habitos-btn-text">Hábitos, Ciencia y Movimiento (Haz clic para explorar)</span> 🔬
-      </button>
-
-      <div id="habitos-content" class="toggle-content">
-        
-        <!-- GRAFICO DE GASTO ENERGÉTICO -->
-        <div class="energy-chart-wrapper" style="text-align: left;">
-          <h3 style="margin-bottom: 10px;">El mito de "quemar calorías" entrenando</h3>
-          <p style="font-size: 0.95rem; color: #9ca3af; margin-bottom: 20px;">Mucha gente cree que el entrenamiento es lo que más energía gasta. La realidad es que el total de tus hábitos diarios tiene un impacto estructural mucho mayor. Mira el desglose de tu Gasto Energético Total Diario:</p>
-          
-          <div class="energy-bar-container">
-            <div class="energy-segment" style="width: 65%; background: #2a2e3f;" title="Metabolismo Basal (BMR)"><span>BMR (~65%)</span></div>
-            <div class="energy-segment" style="width: 15%; background: #ffaa66;" title="Actividad Diaria (NEAT)"><span>NEAT (~15%)</span></div>
-            <div class="energy-segment" style="width: 10%; background: #ff00cc;" title="Termogénesis de los Alimentos (TEF)"><span>TEF (~10%)</span></div>
-            <div class="energy-segment" style="width: 10%; background: #00f0ff;" title="Ejercicio (EAT)"><span>EAT (~10%)</span></div>
-          </div>
-          
-          <div class="energy-legend">
-            <div class="legend-item"><div class="legend-color" style="background: #2a2e3f;"></div> BMR (Sobrevivir, respirar, órganos)</div>
-            <div class="legend-item"><div class="legend-color" style="background: #ffaa66;"></div> NEAT (Ocupaciones diarias, moverse, caminar)</div>
-            <div class="legend-item"><div class="legend-color" style="background: #ff00cc;"></div> TEF (Gasto por digerir comida)</div>
-            <div class="legend-item"><div class="legend-color" style="background: #00f0ff;"></div> EAT (El Entrenamiento Planificado)</div>
-          </div>
-
-          <div style="margin-top: 20px; background: #0a0c12; padding: 16px; border-radius: 12px; border-left: 4px solid #00f0ff; font-size: 0.9rem; color: #cbd5e1;">
-            💡 <strong>Análisis clave:</strong> El ejercicio estructurado es una parte muy pequeña de todo este gasto energético diario. Lo demás se lo llevan la supervivencia de tus órganos y tus movimientos cotidianos. El entrenamiento es un estímulo clave, pero el balance y la salud estructural dependen del total de tus hábitos.
-          </div>
-          <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-        </div>
-
-        <!-- ALTA INTENSIDAD -->
-        <div class="service-card" style="border-color: #00f0ff; margin-top: 30px; text-align: left;">
-          <h3 style="color: #00f0ff;"><i class="fas fa-bolt"></i> El Poder Incalculable de la Alta Intensidad</h3>
-          <p style="font-size: 0.95rem; margin-top: 10px; color: #cbd5e1;">El entrenamiento de alta intensidad (que <strong>no es lo mismo</strong> que hacer 2 horas de baile entretenido o circuitos suaves) constituye el factor protector más relevante para la salud metabólica y cardiovascular.</p>
-          <p style="font-size: 0.9rem; color: #9ca3af; margin-top: 10px;">Aquí hablamos de <em>sprints, sentadillas máximas, dominadas lastradas, pesos muertos, hip thrusts con cargas maximales, saltos pliométricos intensivos y extensivos, o HIIT reales</em>.</p>
-          
-          <div style="background: #1a1e2c; padding: 14px; border-radius: 12px; margin: 15px 0; font-size: 0.85rem; border-left: 3px solid #ff00cc;">
-            ⚡ <strong>Equivalencia de impacto:</strong> Se calcula que <strong>1 minuto de alta intensidad</strong> aporta adaptaciones metabólicas comparables a unos <strong>8 minutos de intensidad moderada</strong> (como trote o bicicleta suave) y a unos <strong>72 minutos de baja intensidad</strong> (como caminatas o actividades diarias). ¡Los beneficios protectores son incalculables frente a entrenamientos convencionales de baja/moderada exigencia!
-          </div>
-          <p style="font-size: 0.9rem; color: #cbd5e1;">No todas las personas cuentan con esta información ni están listas para arrancar directamente con alta intensidad. Por eso, <em>todo movimiento es bueno para empezar</em>, pero si tu objetivo es escalar hacia la alta intensidad de forma segura y estructurada, háblame y lo gestionamos.</p>
-          <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-        </div>
-
-        <!-- NUTRIENTES, FUENTES Y FUNCIONES -->
-        <div class="service-card" style="border-color: #ffaa66; margin-top: 30px; text-align: left;">
-          <h3 style="color: #ffaa66;"><i class="fas fa-utensils"></i> Guía Esencial de Nutrientes, Fuentes y Funciones</h3>
-          <p style="font-size: 0.95rem; margin-top: 10px; color: #cbd5e1;">Para que optimices tu rendimiento y salud, comprende qué consumes y para qué sirve cada nutriente (valores estimados por cada 100g de alimento):</p>
-          
-          <div style="margin-top: 15px; display: flex; flex-direction: column; gap: 16px; font-size: 0.9rem;">
-            <div style="background: #1a1e2c; padding: 12px; border-radius: 12px;">
-              <strong style="color: #00f0ff;">🍗 Proteínas</strong> Fuentes: Carne de soja texturizada (~35g), Seitán (~31g), pechuga de pollo (~30g), cerdo (~25g), pescado (~20g), garbanzos cocidos (~19g), porotos (~21g), tofu (~8-10g). <br><em>Función:</em> Construcción, reparación y mantenimiento de tejidos (músculos, órganos), síntesis de enzimas y soporte estructural del sistema inmune.
-            </div>
-            <div style="background: #1a1e2c; padding: 12px; border-radius: 12px;">
-              <strong style="color: #00f0ff;">🥑 Grasas (Lípidos)</strong> Fuentes: Aceite de oliva, frutos secos (nueces, almendras ~50-60g de grasa), semillas de chía/lino, palta. <br><em>Función:</em> Regulación hormonal (testosterona, estrógenos), absorción de vitaminas liposolubles (A, D, E, K), protección orgánica y salud cerebral.
-            </div>
-            <div style="background: #1a1e2c; padding: 12px; border-radius: 12px;">
-              <strong style="color: #00f0ff;">🌾 Carbohidratos y Fibra</strong> 
-              <br>• <em>Fuentes de Carbohidratos:</em> Avena, arroz integral, legumbres, verduras de hoja, frutas.
-              <br>• <em>Fuentes de Fibra:</em> Legumbres, avena, frutos secos, semillas y verduras.
-              <br><em>Función:</em> Los carbohidratos entregan energía al sistema nervioso y muscular; la fibra regula la microbiota intestinal, mejora la saciedad y protege la salud metabólica de manera clave.
-            </div>
-            <div style="background: #1a1e2c; padding: 12px; border-radius: 12px;">
-              <strong style="color: #ff00cc;">⚡ Complejo B y Vitamina B12</strong> 
-              <br>• <em>Fuentes del Complejo B:</em> Legumbres, cereales integrales, frutos secos, carne, huevos, levadura nutricional.
-              <br>• <em>Vitamina B12:</em> Presente de forma natural en bacterias de la tierra. Los animales herbívoros la consumen al pastar (y frecuentemente se les suplementa al no salir a pastar). También está presente en alimentos cárnicos.
-              <br>• <em>Importancia en Plant-Based:</em> En personas con alimentación plant-based es indispensable su suplementación (cuantificada a partir de exámenes). 
-              <br>• <em>Recomendación de consumo:</em> No consumirla cercana a alimentos cítricos. Hay diferentes formatos (diarios, semanales, mensuales) para ver cuál te acomoda más. <strong>Por ningún motivo uses multivitamínicos</strong> (prometen mucho, no alcanzan la calidad que dicen y son más caros, lo mismo con cualquier otra vitamina o nutriente).
-              <br>• <em>Efectos de su déficit:</em> Provoca anemia megaloblástica, fatiga extrema, debilidad muscular y daños neurológicos severos si no se atiende.
-              <br><em>Función:</em> Obtención de energía, metabolismo celular y funcionamiento óptimo del sistema nervioso.
-            </div>
-            <div style="background: #1a1e2c; padding: 12px; border-radius: 12px;">
-              <strong style="color: #00f0ff;">⚙️ Minerales (Hierro, Calcio, Zinc)</strong> 
-              <br>• <em>Hierro:</em> Fuentes: Lentejas, espinaca, acelga, carnes rojas, vísceras. (El hierro vegetal mejora su absorción si se combina con vitamina C).
-              <br>• <em>Déficit de Hierro:</em> Provoca anemia ferropénica, cansancio crónico, palidez y caída de rendimiento físico/cognitivo.
-              <br><em>Función:</em> El hierro transporta oxígeno en la sangre a través de la hemoglobina; el calcio da soporte óseo y contracción muscular; el zinc fortalece la inmunidad.
-            </div>
-            <div style="background: #1a1e2c; padding: 12px; border-radius: 12px;">
-              <strong style="color: #00f0ff;">🍊 Vitaminas Adicionales (A, C, D)</strong> Fuentes: Zanahoria/camote (Vit. A), cítricos (Vit. C), exposición solar y hongos (Vit. D). <br><em>Función:</em> Salud visual, protección antioxidante, síntesis de colágeno y modulación del sistema inmune y óseo.
-            </div>
-          </div>
-
-          <div style="margin-top: 20px; background: #0a0c12; padding: 14px; border-radius: 12px; border-left: 4px solid #ff00cc; font-size: 0.9rem; color: #eef2ff;">
-            🌱 <strong>Nota vital:</strong> Te puedes alimentar muy bien, pero sin movimiento no aplicas tus capacidades y estas se van perdiendo. La nutrición es sumamente necesaria, pero el movimiento es <em>indispensable</em>; por eso, ningún alimento puede reemplazar al ejercicio. ¿Quieres mejorar tus hábitos? ¡Háblame!
-          </div>
-          <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-        </div>
-
-        <!-- TARJETAS EDUCATIVAS: PILARES DE LA FUERZA Y EL PESO -->
-        <div class="grid-auto" style="margin-top: 30px; text-align: left;">
-          
-          <div class="service-card" style="border-color: #00f0ff;">
-            <h3 style="color: #00f0ff;"><i class="fas fa-dumbbell"></i> El Pilar Real: Tensión Mecánica</h3>
-            <p style="font-size: 0.95rem; margin-top: 10px; color: #cbd5e1;">Durante mucho tiempo se habló de tres pilares (estrés metabólico, daño muscular y tensión mecánica). Sin embargo, la evidencia ha demostrado que <strong>es solo la tensión mecánica</strong> el verdadero motor, la cual se alcanza con intensidades y esfuerzos elevados.</p>
-            <p style="font-size: 0.9rem; color: #9ca3af; margin-top: 10px;">Aquí se activan factores neuromotores de manera refleja ante cargas elevadas (y carga no es solo peso externo). Esto provoca un reclutamiento inmediato de fibras (especialmente con 1RM o cargas cercanas). Si bien acercarse al fallo es común para la hipertrofia, no todo el mundo necesita un volumen masivo de músculo: la fuerza máxima, velocidad, resistencia, acrobacias y danza requieren equilibrar la funcionalidad de las fibras para obtener un cuerpo resiliente, disponible y con estructura.</p>
-            <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-          </div>
-
-          <div class="service-card" style="border-color: #ffaa66;">
-            <h3 style="color: #ffaa66;"><i class="fas fa-bolt"></i> El Fallo Muscular y su Mecánica</h3>
-            <p style="font-size: 0.95rem; margin-top: 10px; color: #cbd5e1;">El fallo no es solo no poder realizar ninguna repetición más con buena técnica: <strong>es la imposibilidad real de realizar más repeticiones</strong>.</p>
-            <p style="font-size: 0.9rem; color: #9ca3af; margin-top: 10px;">Esto no ocurre directamente por factores nerviosos aislados, sino principalmente por la <strong>percepción del esfuerzo</strong>, la cual desencadena mecanismos neuronales protectores que te impiden continuar con la tarea. <em>El fallo técnico ocurre siempre primero que el fallo muscular.</em> Aproximarse a este conlleva una gran demanda y reclutamiento de fibras musculares, además de la fatiga progresiva de otras fibras que exigen apoyo o la consecuente remodelación adaptativa para resolver mejor la tarea en el tiempo. Generalmente, este concepto es utilizado como referencia en trabajos de hipertrofia, musculación o entrenamientos basados en evidencias del culturismo.</p>
-            <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-          </div>
-
-          <div class="service-card" style="border-color: #ff00cc;">
-            <h3 style="color: #ff00cc;"><i class="fas fa-balance-scale"></i> El Mito del Peso y el IMC</h3>
-            <p style="font-size: 0.95rem; margin-top: 10px; color: #cbd5e1;">El "peso ideal" no existe: es una métrica lejana a la vivencia real que busca estandarizar formas corporales. El **IMC** es un índice que intenta cuadrar lo incuadrable, fallando por completo al ignorar la forma física, el músculo, la grasa o la hidratación, basándose solo en peso y estatura para etiquetar personas.</p>
-            <p style="font-size: 0.9rem; color: #9ca3af; margin-top: 10px;">¿Te has topado con estas mediciones vacías o has sufrido problemas de autoimagen? El peso es solo un número más que debemos comprender. Somos seres con masa que interactúan en el mundo. Conocerlo sirve para medir potencia o vigilar cambios drásticos (que no siempre son grasa, ¡saludos a los satanistas de la grasa y algunos matasanos, bromita, hay médicos excelentes!). Lo importante es cómo interactúas con tu peso y si este cambia por hábitos perjudiciales (atracones, estrés, mal dormir).</p>
-            <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-          </div>
-
-        </div>
-
-        <!-- OTRAS TARJETAS: IMPACTO, MENTALIDAD Y SUEÑO -->
-        <div class="grid-auto" style="margin-top: 30px; text-align: left;">
-          
-          <div class="service-card" style="border-color: #00f0ff;">
-            <h3 style="color: #00f0ff;"><i class="fas fa-shield-alt"></i> Impacto, Fuerza y Supervivencia</h3>
-            <p style="font-size: 0.95rem; margin-top: 10px; color: #cbd5e1;">Cargar pesado o someter al cuerpo a impactos controlados le indican directamente a tu organismo que necesita adaptarse por pura supervivencia. No siempre se trata de un impacto literal: frenar, acelerar, desacelerar y cambiar de dirección impactan nuestros sistemas de forma irremplazable.</p>
-            <div style="margin-top: 12px; font-size: 0.85rem; color: #ffaa66;">⚠️ Estas cargas deben ser administradas por profesionales capacitados (¡contacta conmigo!).</div>
-            <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-          </div>
-
-          <div class="service-card" style="border-color: #ffaa66;">
-            <h3 style="color: #ffaa66;"><i class="fas fa-fire"></i> Experiencia Motriz Ampliada</h3>
-            <p style="font-size: 0.95rem; margin-top: 10px; color: #cbd5e1;">Aporta beneficios maravillosos para la vida, pero <strong>no reemplaza</strong> al impacto, la fuerza, la resistencia o la movilidad por sí misma. Es el puente que los integra con sentido; sin los engranajes de estos pilares, carece de la potencia para mantener cuerp@s disponibles.</p>
-            <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-          </div>
-
-          <div class="service-card" style="border-color: #ff00cc;">
-            <h3 style="color: #ff00cc;"><i class="fas fa-brain"></i> Salud Mental & Vínculos</h3>
-            <p style="font-size: 0.95rem; margin-top: 10px; color: #cbd5e1;">Realizar múltiples tareas, aprendizajes complejos y relacionarse en <strong>espacios sociales comunitarios</strong> estimula la neuroplasticidad profundamente, previniendo demencias (leer de forma pasiva no tiene el mismo respaldo para el cuidado cerebral).</p>
-            <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-          </div>
-
-        </div>
-
-        <!-- SUEÑO Y PARADOJA OCUPACIONAL -->
-        <div class="grid-2cols" style="align-items: stretch; margin-top: 30px; text-align: left;">
-          
-          <div class="service-card" style="border-color: #00f0ff;">
-            <h3 style="color: #00f0ff;"><i class="fas fa-moon"></i> Sueño, Descanso y Estructura</h3>
-            <p style="font-size: 0.95rem; margin-top: 10px; color: #cbd5e1;">El rango óptimo para adultos se sitúa entre <strong>7-9 horas efectivas</strong>. Dormir mal o en exceso (como dormir constantemente 10 horas) genera estados pro-inflamatorios que desestabilizan la salud (grasa, pérdida muscular, irritabilidad). Las siestas diurnas deben acotarse a <strong>20-30 minutos</strong>, y ver pantallas hasta tarde sin rutina afecta el bienestar cerebral.</p>
-            <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-          </div>
-
-          <div class="service-card" style="border-color: #ffaa66;">
-            <h3 style="color: #ffaa66;"><i class="fas fa-briefcase"></i> La Paradoja de la Actividad Física</h3>
-            <p style="font-size: 0.95rem; margin-top: 10px; color: #cbd5e1;">El estilo de vida moderno nos empuja a una injusticia ocupacional: sedentarismo absoluto o trabajos físicos extenuantes. Quienes tienen trabajos sedentarios pero entrenan fuerza 2-3 veces por semana mejoran drásticamente su salud frente a quienes realizan labores desgastantes pero sin el estímulo protector del entrenamiento de fuerza programado.</p>
-            <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-          </div>
-
-        </div>
-
-        <!-- RECOMENDACIONES DIRECTAS Y TABLA RER/EPSE -->
-        <div style="background: #11141f; padding: 32px; border-radius: 24px; border: 1px dashed #2a2e3f; margin-top: 30px; text-align: left;">
-          <h3 style="margin-bottom: 20px;"><i class="fas fa-tasks" style="color: #00f0ff;"></i> Recomendaciones Indómitas para empezar</h3>
-          <ul style="font-size: 0.95rem; color: #cbd5e1; margin-left: 20px; line-height: 1.8; display: flex; flex-direction: column; gap: 12px;">
-            <li><strong>VILPA (Actividad Física Intermitente de Estilo de Vida Vigoroso):</strong> No se trata de romantizar el no tener tiempo, pero si la vida te acorrala y no te queda de otra, aprovecha los quehaceres y ocupaciones diarias. Imprímeles más velocidad, potencia e intención de movimiento para que cuenten como estímulo físico real.</li>
-            <li><strong>Pausas activas conscientes:</strong> Movimiento cada 20 minutos de inactividad (estiramientos, toprock, push ups, sentadillas).</li>
-            <li><strong>Lo Básico:</strong> 1-3 series semanales de Sentadillas, Push ups, Dips, Remos o dominadas, Extensiones de columna y Abdominales.</li>
-            <li><strong>Esfuerzo real:</strong> Entrena acercándote a un EPSE (Escala de Percepción Subjetiva del Esfuerzo) de 7-9 o un RER (Repeticiones en Reserva) de 2-3. Descansa 2-3 min entre series pesadas.</li>
-            <li><strong>¿Poco tiempo? ¡Haz lo que puedas, peor es nada!:</strong> Si no dispones de mucho tiempo, te dejo rutinas simples en mis canales para arrancar. ⚠️ <em>Consejo de seguridad:</em> si te fatigas, no te sientes ni te detengas abruptamente para evitar variaciones violentas en tu presión arterial; detente, respira y regula tu respiración de forma progresiva. ¡Comenta en los videos para que subamos más contenido!</li>
-          </ul>
-
-          <button onclick="toggleSection('tabla-rir')" class="btn btn-outline" style="margin-top: 20px; font-size: 0.85rem;">
-            <i class="fas fa-eye"></i> Ver tabla de Esfuerzo (EPSE / RER)
-          </button>
-
-          <div id="tabla-rir" class="toggle-content">
-            <p style="font-size: 0.85rem; color: #9ca3af; margin-bottom: 10px;"><strong>EPSE</strong> (Esfuerzo del 1 al 10) y <strong>RER</strong> (Repeticiones en Reserva).</p>
-            <div style="overflow-x: auto;">
-              <table class="rpe-table">
-                <thead><tr><th>Esfuerzo (EPSE)</th><th>Reps en Reserva (RER)</th><th>Sensación en la serie</th></tr></thead>
-                <tbody>
-                  <tr><td>10</td><td>0</td><td>Fallo muscular real (imposibilidad de hacer más repeticiones).</td></tr>
-                  <tr><td>9</td><td>1</td><td>Muy pesado. Podías hacer exactamente 1 repetición más.</td></tr>
-                  <tr><td>8</td><td>2</td><td>Pesado. Podías hacer 2 repeticiones más (Ideal para fuerza/hipertrofia).</td></tr>
-                  <tr><td>7</td><td>3</td><td>Moderado. Podías hacer 3 repeticiones más.</td></tr>
-                  <tr><td>5 - 6</td><td>4 a 6</td><td>Calentamiento o trabajo de velocidad.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-  <div class="quote-divider">
-    "La fuerza sin experiencias no es nada, por eso aquí trabajamos basados en experiencias<br>para que <span>no solo seas fuerte sino capaz.</span>"
-  </div>
-
-  <!-- BASES Y CONDICIONES (Al final) -->
-  <div id="bases" class="section">
-    <div class="container text-center">
-      <h2>⚠️ Bases de la "Experiencia Indómita"</h2>
-      <p class="section-subhead">Cuentas claras conservan la motivación y el progreso.</p>
-      <button onclick="toggleSection('bases-grid')" class="btn btn-primary" style="background: #ff00cc; color: white; border: none;">
-        <i class="fas fa-file-contract"></i> Leer Reglas del Servicio
-      </button>
-      <div id="bases-grid" class="toggle-content">
-        <div class="grid-auto text-left">
-          <div class="service-card">
-            <h3>🗓️ Mensualidad y Caducidad</h3>
-            <p style="font-size: 0.9rem; color: #9ca3af; margin-top: 10px;">El plan mensual cubre 30 días exactos. <strong>Al finalizar el mes, el plan caduca.</strong> Los programas avanzan solo si los ejecutas.</p>
-            <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-          </div>
-          <div class="service-card">
-            <h3>⏳ Avisos y Planificación</h3>
-            <p style="font-size: 0.9rem; color: #9ca3af; margin-top: 10px;">Debes avisar <strong>con al menos 1 semana de anticipación</strong> si no renovarás. Si no avisas, se cancela un porcentaje por el trabajo de planificación realizado.</p>
-            <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-          </div>
-          <div class="service-card">
-            <h3>🌴 Feriados y Descanso</h3>
-            <p style="font-size: 0.9rem; color: #9ca3af; margin-top: 10px;">Los días feriados son para desconectar. <strong>No respondo mensajes en días festivos</strong> (salvo eventualidades).</p>
-            <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-          </div>
-          <div class="service-card">
-            <h3>💳 Pagos e Inicio</h3>
-            <p style="font-size: 0.9rem; color: #9ca3af; margin-top: 10px;">Todo servicio es prepago. Las renovaciones se realizan en la misma fecha de inicio.</p>
-            <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-          </div>
-          <div class="service-card">
-            <h3>📹 Responsabilidad Personal</h3>
-            <p style="font-size: 0.9rem; color: #9ca3af; margin-top: 10px;">Es tu responsabilidad grabarte para revisión técnica. Sin videos, no puedo corregirte.</p>
-            <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-          </div>
-          <div class="service-card">
-            <h3>⚙️ Ejecución Correcta</h3>
-            <p style="font-size: 0.9rem; color: #9ca3af; margin-top: 10px;">Respeta los tiempos de descanso, intensidad y videos. Deja tus comentarios al finalizar cada sesión.</p>
-            <div class="watermark">Experiencia Indómita · @dany.el.trainer</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- DILO CON MOVIMIENTO -->
-  <div id="escuela" class="section bg-light">
-    <div class="container">
-      <div style="background: linear-gradient(135deg, #0a0c12, #11141f); border: 2px solid #ff00cc; border-radius: 32px; padding: 40px 24px; text-align: center; box-shadow: 0 0 20px rgba(255,0,204,0.2);">
-        <h2 style="color: #ff00cc; margin-bottom: 10px;">🎪 Escuela Dilo Con Movimiento</h2>
-        <p style="font-size: 1.1rem; max-width: 800px; margin: 0 auto 30px;">Conoce nuestra escuela comunitaria de desarrollo personal mediante el arte y el movimiento. Circo Urbano, Breaking, Acrobacia y comunidad.</p>
-        <a href="https://danyeltrainer.github.io/DILO-CON-MOVIMIENTO/" target="_blank" class="btn btn-primary" style="background: #ff00cc; color: white;">
-          <i class="fas fa-external-link-alt"></i> Visitar la web de la Escuela
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- FOOTER CON CANAL 1 Y CANAL 2 -->
-  <footer class="bg-dark-soft" style="padding: 40px 0; border-top: 1px solid #1a1e2c; text-align: center;">
-    <div class="container">
-      <p style="color: #cbd5e1; max-width: 700px; margin: 0 auto 20px; font-size: 0.95rem;">
-        Estas recomendaciones son básicas, pero en mis canales o en el canal de WhatsApp podrás encontrar más recursos si por ahora no cuentas con los medios para contratar mis servicios. ¡Te agradezco infinitamente el compartir para difundir este conocimiento!
+      <h1 class="comic-title">Experiencia Indómita</h1>
+      <div class="tag">@dany.el.trainer · Dominio Corporal &amp; Entrenamiento Personalizado</div>
+      <p class="hero-copy">
+        No solo construimos un físico más fuerte y capaz: te acompaño a instalar hábitos, criterio propio y virtudes para la vida.
+        Aquí no dependes del saber de otros ni confundes constancia casual con metodología fundamentada.
       </p>
-      <p style="color: #9ca3af; font-size: 0.85rem;">© 2026 Daniel Henriquez · Experiencia Indómita · Movimiento con propósito</p>
-      <div style="margin-top: 20px; font-size: 1.5rem; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-        <a href="https://instagram.com/dany.el.trainer" target="_blank" style="color: #9ca3af;"><i class="fab fa-instagram"></i></a>
-        <a href="https://www.youtube.com/@danieltrainer6130" target="_blank" style="color: #9ca3af;"><i class="fab fa-youtube"></i> Canal 1</a>
-        <a href="https://www.youtube.com/@daniijacky" target="_blank" style="color: #9ca3af;"><i class="fab fa-youtube"></i> Canal 2</a>
+
+      <div class="what-title">¿Qué buscas?</div>
+      <div class="primary-hub">
+        <button class="hero-btn featured active" data-view="personalizados" onclick="go('personalizados')">
+          <span>🎯 Entrenamientos Personalizados</span><i class="fas fa-bolt"></i>
+        </button>
+        <button class="hero-btn" data-view="grupales" onclick="go('grupales')">
+          <span>🤸 Clases Grupales</span><i class="fas fa-users"></i>
+        </button>
+        <button class="hero-btn" data-view="sueltas" onclick="go('sueltas')">
+          <span>⚡ Clases Sueltas</span><i class="fas fa-ticket-alt"></i>
+        </button>
       </div>
-    </div>
+
+      <div class="secondary-hub">
+        <button class="chip-btn" data-view="homegym" onclick="go('homegym')">🔥 Home Gym</button>
+        <button class="chip-btn" data-view="workshops" onclick="go('workshops')">Workshops</button>
+        <button class="chip-btn" data-view="distancias" onclick="go('distancias')">Distancias &amp; Traslados</button>
+        <button class="chip-btn" data-view="nutricion" onclick="go('nutricion')">Nutrición Orientativa</button>
+        <button class="chip-btn" data-view="salud" onclick="go('salud')">🔥 Salud Indómita</button>
+        <button class="chip-btn" data-view="tarjetas" onclick="go('tarjetas')">Tarjetas</button>
+        <button class="chip-btn" data-view="politicas" onclick="go('politicas')">Políticas</button>
+        <button class="chip-btn" data-view="preguntame" onclick="go('preguntame')">¡Pregúntame!</button>
+        <button class="chip-btn" data-view="contactar" onclick="go('contactar')">Contactar</button>
+      </div>
+    </section>
+
+    <!-- PERSONALIZADOS -->
+    <section id="view-personalizados" class="view active">
+      <div class="card card-accent">
+        <span class="pill">Plan estrella · Online Asincrónico</span>
+        <h2 class="comic-title">Entrenamientos Personalizados</h2>
+        <p class="muted">
+          El <strong>Online Asincrónico</strong> es el servicio que más ofrezco y más refinado tengo (hasta 4 días/semana manteniendo el valor del plan, adaptable a tus horarios). En <strong>Online Sincrónico</strong> y <strong>Presencial</strong> se trabaja hasta <strong>3 veces por semana por persona</strong> (aplicando descuento del <strong>10% por clase / -0.1 valor clase</strong> al aumentar frecuencia).
+        </p>
+
+        <div class="card" style="margin-top:12px; background:#0d0b0a; border-color:rgba(255,107,0,0.45);">
+          <h3>🎯 Disciplinas en Personalizados (+ $5.000 por enfoque)</h3>
+          <p class="muted">
+            Puedes enfocar tu plan personalizado en <strong>acrobacias, breaking, calistenia, circo, control motor o movilidad</strong>.
+            Este enfoque específico tiene un costo adicional de <strong>$5.000 sobre el valor del plan</strong> (aplica en Online Asincrónico, Online Sincrónico y Presencial).
+          </p>
+        </div>
+
+        <div class="card" style="margin-top:14px; background:#0d0b0a;">
+          <h3>Asesor breve de modalidad (opcional)</h3>
+          <div class="grid-2" style="margin-top:10px;">
+            <div><label class="muted">Objetivo principal</label><select id="q-obj" class="input"><option>Fuerza y dominio corporal</option><option>Salud, adherencia y hábitos</option><option>Disciplinas / acrobacias / breaking</option></select></div>
+            <div><label class="muted">Disponibilidad horaria</label><select id="q-time" class="input"><option value="flex">Horarios variables (prefiero autonomía)</option><option value="fixed">Bloques fijos semanales</option></select></div>
+            <div><label class="muted">Experiencia previa (fuerza, deportes, circo)</label><input id="q-exp" class="input" placeholder="Ej: 2 años deporte, sin pesas" /></div>
+            <div><label class="muted">Traslado / zona</label><input id="q-zone" class="input" placeholder="Ej: El Bosque / La Pintana / Online" /></div>
+          </div>
+          <div class="grid-3" style="margin-top:10px;">
+            <select id="sk-push" class="input"><option value="0">Push up: no aún</option><option value="1">Push up: parcial/en desarrollo</option><option value="2">Push up: sólido</option></select>
+            <select id="sk-sq" class="input"><option value="0">Sentadilla: no aún</option><option value="1">Sentadilla: en desarrollo</option><option value="2">Sentadilla: sólida</option></select>
+            <select id="sk-pistol" class="input"><option value="0">Pistol squat: no aún</option><option value="1">Pistol squat: asistida</option><option value="2">Pistol squat: limpia</option></select>
+            <select id="sk-pull" class="input"><option value="0">Dominadas: no aún</option><option value="1">Dominadas: parciales</option><option value="2">Dominadas: limpias</option></select>
+            <select id="sk-jump" class="input"><option value="0">Sentadilla salto: no aún</option><option value="1">Sentadilla salto: en desarrollo</option><option value="2">Sentadilla salto: sólida</option></select>
+          </div>
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-orange" onclick="recommendPlan()">Recomendar modalidad</button>
+            <button class="btn btn-ghost" onclick="go('contactar')">Saltar e ir directo a planes</button>
+          </div>
+          <div id="q-result" class="card" style="margin-top:12px; display:none;"></div>
+        </div>
+
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="card"><h3>Online Asincrónico (Recomendado)</h3><div class="price">$45.000 / mes</div><p class="muted">Planilla autónoma a tu medida, hasta 4x/semana y feedback técnico. (+ $5.000 si es enfoque de disciplina).</p><button class="btn btn-orange" onclick="openInquiry('Personalizado Online Asincrónico')">Solicitar</button></div>
+          <div class="card"><h3>Online Sincrónico (hasta 3x/sem)</h3><div class="price">$45.000 · $81.000 · $121.500</div><p class="muted">Sesiones en vivo (1x, 2x o 3x/sem con -10% valor clase por frecuencia). (+ $5.000 enfoque disciplina).</p><button class="btn btn-ghost" onclick="openInquiry('Personalizado Online Sincrónico')">Solicitar</button></div>
+          <div class="card"><h3>Presencial (hasta 3x/sem)</h3><div class="price">$55.000 · $99.000 · $148.500</div><p class="muted">En terreno (1x, 2x o 3x/sem con -10% valor clase por frecuencia) + traslado. (+ $5.000 enfoque disciplina).</p><button class="btn btn-ghost" onclick="openInquiry('Personalizado Presencial')">Solicitar</button></div>
+          <div class="card"><h3>Mixto</h3><div class="price">A medida</div><p class="muted">Combinación de estructura online y sesiones presenciales.</p><button class="btn btn-ghost" onclick="openInquiry('Personalizado Mixto')">Solicitar</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOME GYM -->
+    <section id="view-homegym" class="view">
+      <div class="card card-accent">
+        <span class="pill pill-red">Cupos limitados · Altura del 29 de Gran Avenida</span>
+        <h2 class="comic-title">Home Gym · Funcional Íntegro</h2>
+        <p class="muted" style="margin-bottom:12px;">
+          Un espacio orientado a mejorar la salud de manera integral combinando <strong>fuerza, acrobacias, breaking, circo, prevención de caídas y enfermedades metabólicas</strong>, junto con todo lo afín al dominio corporal y bienestar real.
+        </p>
+        <p class="muted" style="margin-bottom:14px;">
+          <strong>Importante:</strong> consulta disponibilidad por interno y mantente atent@ al <strong>WhatsApp de avisos</strong> y a nuestro Instagram <strong>@dany.el.trainer (Experiencia Indómita)</strong>.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-orange" onclick="openInquiry('Home Gym - Funcional Íntegro (Consultar cupo)')">Consultar cupo por interno</button>
+          <a class="btn btn-ghost" target="_blank" href="https://www.instagram.com/dany.el.trainer/">Ver @dany.el.trainer</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRUPALES -->
+    <section id="view-grupales" class="view">
+      <div class="card card-accent">
+        <h2 class="comic-title">Clases Grupales (1 vez por semana)</h2>
+        <p class="muted">La mensualidad cubre <strong>4 clases corridas</strong> (ventana máxima de 40 días). Revisa las bases completas en <a href="#" onclick="go('politicas');return false;" style="color:#ff8c1a;">Políticas</a>.</p>
+        <div class="grid-3" style="margin-top:14px;">
+          <div class="card"><h3>Breaking</h3><div class="price">$4.000</div><button class="btn btn-ghost" onclick="openInquiry('Grupal Breaking ($4.000)')">Consultar</button></div>
+          <div class="card"><h3>Acrobacias</h3><div class="price">$5.000 / $18.000 mes</div><button class="btn btn-ghost" onclick="openInquiry('Grupal Acrobacias')">Consultar</button></div>
+          <div class="card"><h3>Calistenia</h3><div class="price">$4.000 / $18.000 mes</div><button class="btn btn-ghost" onclick="openInquiry('Grupal Calistenia')">Consultar</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUELTAS -->
+    <section id="view-sueltas" class="view">
+      <div class="card card-accent">
+        <h2 class="comic-title">Clases Sueltas</h2>
+        <p class="muted">Pago íntegro previo por transferencia/depósito.</p>
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="card"><h3>Presencial</h3><div class="price">$15.000 + traslado</div><button class="btn btn-orange" onclick="openInquiry('Clase Suelta Presencial ($15.000)')">Solicitar</button></div>
+          <div class="card"><h3>Online</h3><div class="price">$12.000</div><button class="btn btn-ghost" onclick="openInquiry('Clase Suelta Online ($12.000)')">Solicitar</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSHOPS -->
+    <section id="view-workshops" class="view">
+      <div class="card card-accent">
+        <h2 class="comic-title">Workshops y Seminarios</h2>
+        <p class="muted">En Santiago y fuera de Santiago. Reserva con 100% previo.</p>
+        <button class="btn btn-orange" style="margin-top:10px;" onclick="openInquiry('Workshop / Seminario')">Cotizar Workshop</button>
+      </div>
+    </section>
+
+    <!-- DISTANCIAS -->
+    <section id="view-distancias" class="view">
+      <div class="card card-accent">
+        <h2 class="comic-title">Distancias &amp; Traslados</h2>
+        <p class="muted">Base operativa en El Bosque ($0). En bicicleta llego a San Miguel y plaza/alrededores de San Bernardo ($2.000). Zonas marcadas como <em>Por confirmar</em> están fuera del tarifario cerrado y se evalúan caso a caso o en modalidad Online.</p>
+        <input id="dist-q" class="input" style="margin-top:10px;" placeholder="Escribe comuna o sector (ej: José María Caro, Santiago Centro, Lo Blanco, Puente Alto)..." oninput="renderDistTable()" />
+        <table>
+          <thead><tr><th>Zona / Sector</th><th>Medio</th><th>Extra</th></tr></thead>
+          <tbody id="dist-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- NUTRICIÓN, CLIMA & RUTINA BÁSICA -->
+    <section id="view-nutricion" class="view">
+      <div class="card card-accent">
+        <h2 class="comic-title">Nutrición Orientativa</h2>
+        <p class="muted"><strong>Importante:</strong> esto es orientativo y educativo; para asesoría clínica o terapéutica acude siempre a un/a <strong>nutricionista</strong>.</p>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="card">
+            <h3>Macros</h3>
+            <label class="muted">Sexo (para cálculo calórico base)</label>
+            <select id="bio-sex" class="input" style="margin-bottom:8px;">
+              <option value="5">Hombre / Masculino</option>
+              <option value="-161">Mujer / Femenino</option>
+              <option value="-78">Prefiero no indicar / Intermedio</option>
+            </select>
+            <label class="muted">Peso (kg)</label>
+            <input id="shared-weight" type="number" class="input" placeholder="Ej: 70" oninput="syncWeight(this.value)" style="margin-bottom:8px;" />
+            <input id="calc-height" type="number" class="input" placeholder="Estatura (cm)" style="margin-bottom:8px;" />
+            <input id="calc-age" type="number" class="input" placeholder="Edad" style="margin-bottom:8px;" />
+            <select id="calc-act" class="input" style="margin-bottom:8px;">
+              <option value="1.35">Actividad baja-moderada (oficina / caminatas cortas)</option>
+              <option value="1.55" selected>Activo (entrenamiento + desplazamientos)</option>
+              <option value="1.75">Muy activo (oficio físico / bici / circo)</option>
+              <option value="1.9">Extremo (doble jornada física)</option>
+            </select>
+            <button class="btn btn-orange" onclick="runMacros()">Calcular</button>
+            <div id="macro-out" class="muted" style="margin-top:10px;"></div>
+          </div>
+
+          <div class="card">
+            <h3>Clima en Vivo + Agua</h3>
+            <label class="muted">¿En qué comuna o sector de Santiago estás?</label>
+            <div style="display:flex; gap:8px; margin:6px 0 8px;">
+              <input id="city-input" class="input" placeholder="Ej: Las Condes, Maipú, El Bosque, Ñuñoa..." onkeydown="if(event.key==='Enter')fetchWeatherByText()" />
+              <button class="btn btn-orange" onclick="fetchWeatherByText()">Ver</button>
+            </div>
+            <div id="weather-box" class="muted" style="margin-bottom:8px;">Escribe tu comuna y presiona "Ver".</div>
+            <input id="water-hrs" type="number" step="0.5" class="input" placeholder="Horas de actividad hoy" style="margin-bottom:8px;" />
+            <button class="btn btn-ghost" onclick="runWater()">Calcular Agua</button>
+            <div id="water-out" class="muted" style="margin-top:10px;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Recetas Veganas Prácticas</h3>
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="recipe-card">
+              <span class="pill">Alta en proteína, fibra y micronutrientes</span>
+              <h4 style="color:#fff; margin-bottom:6px;">Garbanzos Chilenos (Estofado)</h4>
+              <p class="muted" style="margin-bottom:10px;">
+                Guiso tradicional con garbanzos cocidos, sofrito de cebolla, ajo, zanahoria y zapallo, más condimentos suaves (comino, orégano y ají de color). Aporta proteína vegetal, fibra saciante, hierro, folatos y energía sostenida.
+              </p>
+              <a class="btn btn-ghost" target="_blank" href="https://chefgoya.com/receta/receta-de-garbanzos-chilenos/">Ver receta original (Chef Goya)</a>
+            </div>
+            <div class="recipe-card">
+              <span class="pill">Clásico chileno</span>
+              <h4 style="color:#fff; margin-bottom:6px;">Porotos, Lentejas y Charquicán Vegetal</h4>
+              <p class="muted" style="margin-bottom:10px;">
+                Base de legumbres con verduras de estación y condimentos simples. En charquicán: zapallo, papa, porotos verdes y choclo; puedes sumar legumbres o seitán para mejorar la saciedad.
+              </p>
+              <a class="btn btn-ghost" target="_blank" href="https://www.instagram.com/explore/tags/cocinaveganachile/">Explorar más recetas</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Rutina Básica (4 Semanas · Guardado Local)</h3>
+          <p class="muted">Descansos: <strong>mínimo 1:30 min</strong>; cerca/al fallo <strong>3–5 min</strong>. Si recién empiezas, evita el fallo y apunta a <strong>RPE 7–9 / RIR 3–0</strong>.</p>
+          <div style="overflow-x:auto;">
+            <table class="routine-table">
+              <thead>
+                <tr>
+                  <th>Ejercicio</th>
+                  <th>Sem 1 (1 serie)</th>
+                  <th>Sem 2 (2 series)</th>
+                  <th>Sem 3 (1 serie)</th>
+                  <th>Sem 4 (2 series)</th>
+                </tr>
+              </thead>
+              <tbody id="routine-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px; background:#0d0b0a; border: 1px dashed var(--orange);">
+          <h4 style="color:var(--orange-bright); margin-bottom:6px; font-family:'Space Grotesk', sans-serif;">Descargo de responsabilidad</h4>
+          <p class="muted">
+            Cualquier persona puede acceder a esta información y aprender a indagar y encontrarla; sin embargo, los <strong>profesionales del área</strong> cuentan con las herramientas y conocimientos necesarios para poder aplicarla de forma segura y personalizada. Se recomienda siempre la asesoría directa con profesionales correspondientes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SALUD INDÓMITA -->
+    <section id="view-salud" class="view">
+      <div class="card card-accent">
+        <span class="pill pill-red">Base científica &amp; criterio propio</span>
+        <h2 class="comic-title">Salud Indómita</h2>
+        <p class="muted" style="margin-bottom:16px;">
+          Información detallada y sin rodeos para que entiendas cómo funciona tu cuerpo, qué dice la evidencia y cómo aplicar el entrenamiento con criterio en tu vida real.
+        </p>
+
+        <!-- 1. Definiciones -->
+        <div class="card" style="background:#0d0b0a;">
+          <h3 style="color:var(--orange-bright); margin-bottom:8px;">1. Definiciones y diferencias clave</h3>
+          <ul class="muted" style="padding-left:18px; line-height:1.65;">
+            <li><strong>Actividad física:</strong> Cualquier movimiento corporal producido por los músculos esqueléticos que genera un gasto energético por encima del nivel de reposo (caminar al trabajo, subir escaleras, hacer aseo, jugar).</li>
+            <li><strong>Ejercicio físico:</strong> Es un tipo de actividad física planificada, estructurada y repetitiva que busca mantener o mejorar uno o más componentes de la aptitud física.</li>
+            <li><strong>Entrenamiento:</strong> Es ejercicio físico estructurado, ordenado, progresivo, orientado a un objetivo específico y medible en el tiempo. Busca mejorar algún aspecto concreto del rendimiento humano y genera adaptaciones sistémicas que impactan otras áreas de la vida.</li>
+            <li><strong>Deporte:</strong> Actividad física reglamentada, generalmente competitiva, con normas institucionalizadas, objetivos de rendimiento frente a otros o contra marcas propias y un componente lúdico-competitivo.</li>
+            <li><strong>Ocupación:</strong> Toda actividad significativa y con propósito que una persona realiza en su diario vivir (trabajar, estudiar, cuidar a otros, cocinar, entrenar, realizar oficios o pasatiempos). El entrenamiento potencia directamente tu capacidad de sostener tus ocupaciones con menos fatiga y más autonomía.</li>
+          </ul>
+        </div>
+
+        <!-- 2. Relevancia del entrenamiento de fuerza -->
+        <div class="card" style="background:#0d0b0a;">
+          <h3 style="color:var(--orange-bright); margin-bottom:8px;">2. ¿Por qué es tan relevante el entrenamiento de fuerza en la salud?</h3>
+          <p class="muted" style="line-height:1.65;">
+            El músculo es mucho más que un motor para mover huesos: es un <strong>órgano endocrino y metabólico</strong> clave. Entrenar fuerza de forma progresiva aumenta la sensibilidad a la insulina (previniendo y ayudando a manejar la diabetes tipo 2), mejora el perfil lipídico y la salud cardiovascular, fortalece la densidad mineral ósea (frenando la osteopenia y la osteoporosis), protege tendones y ligamentos, preserva la masa muscular frente a la sarcopenia del envejecimiento y es uno de los predictores más sólidos de <strong>longevidad, independencia y menor riesgo de mortalidad por todas las causas</strong>.
+          </p>
+        </div>
+
+        <!-- 3. Mitos del entrenamiento de fuerza -->
+        <div class="card" style="background:#0d0b0a;">
+          <h3 style="color:var(--orange-bright); margin-bottom:8px;">3. Mitos del entrenamiento de fuerza (todo lo siguiente es FALSO)</h3>
+          <ul class="muted" style="padding-left:18px; line-height:1.65;">
+            <li><strong>"No pasar las rodillas por delante de la punta del pie":</strong> <em>Mito.</em> El desplazamiento anterior de la rodilla es biomecánicamente normal y necesario en sentadillas profundas, subir/bajar escaleras y desplazamientos cotidianos. Limitarlo artificialmente sobrecarga innecesariamente la cadera y la zona lumbar.</li>
+            <li><strong>"Las flexiones de columna dañan la columna":</strong> <em>Mito.</em> La columna está diseñada para flexionarse, extenderse y adaptarse a cargas progresivas. Lo que lesiona no es el movimiento en sí, sino una carga o volumen que supera abruptamente la capacidad actual de tus tejidos.</li>
+            <li><strong>"Las rotaciones de columna dañan la columna":</strong> <em>Mito.</em> La rotación es una función natural y esencial del tronco en el deporte, la danza, el breaking y la vida diaria. Evitar rotar por miedo te vuelve rígido y menos resiliente.</li>
+            <li><strong>"No se debe levantar peso desde el suelo sin hacer sentadilla":</strong> <em>Mito.</em> No existe una única forma "correcta" universal para agacharse. La bisagra de cadera, la sentadilla o el levantamiento con flexión controlada de tronco son herramientas válidas según la carga, tu anatomía y tu preparación previa.</li>
+            <li><strong>"La postura es lo más importante para una buena salud":</strong> <em>Mito.</em> No existe una "postura perfecta" estática que garantice ausencia de dolor. La evidencia actual muestra que lo más saludable es la <strong>variabilidad de movimiento</strong>, la fuerza en distintos rangos y no pasar demasiado tiempo inmóvil en una sola posición.</li>
+            <li><strong>"Hacer pesas o fuerza te deja chico / detiene el crecimiento":</strong> <em>Mito.</em> El entrenamiento de fuerza bien programado y supervisado no frena el crecimiento en niños ni adolescentes; por el contrario, fortalece sus huesos, mejora su coordinación y reduce el riesgo de lesiones deportivas.</li>
+          </ul>
+        </div>
+
+        <!-- 4. Nutrición, macro y micronutrientes -->
+        <div class="card" style="background:#0d0b0a;">
+          <h3 style="color:var(--orange-bright); margin-bottom:8px;">4. ¿Qué es la nutrición? Macro y micronutrientes</h3>
+          <p class="muted" style="line-height:1.65; margin-bottom:8px;">
+            La <strong>nutrición</strong> es el conjunto de procesos biológicos mediante los cuales el organismo obtiene, digiere, absorbe, utiliza y elimina los nutrientes de los alimentos para sostener la vida, reparar tejidos, producir energía y regular sus funciones.
+          </p>
+          <ul class="muted" style="padding-left:18px; line-height:1.65;">
+            <li><strong>Macronutrientes</strong> (se requieren en grandes cantidades y aportan energía):
+              <br />• <em>Proteínas:</em> formadas por aminoácidos. Son esenciales para construir y reparar músculo, enzimas, hormonas y sistema inmune. Fuentes: legumbres (garbanzos, lentejas, porotos), soya texturizada, tofu, tempeh, seitán, frutos secos, semillas y cereales integrales.
+              <br />• <em>Carbohidratos:</em> principal fuente de energía rápida y sostenida para el cerebro y el entrenamiento de alta intensidad. Fuentes: arroz, avena, papa, camote, quinoa, frutas, legumbres y panes/pastas integrales.
+              <br />• <em>Grasas (lípidos):</em> esenciales para la síntesis hormonal, absorción de vitaminas liposolubles (A, D, E, K), salud cerebral y reserva energética. Fuentes: palta, aceite de oliva, frutos secos, semillas de chía/linaza, aceitunas.
+            </li>
+            <li><strong>Micronutrientes</strong> (se requieren en pequeñas cantidades, no aportan calorías, pero son indispensables para que el metabolismo funcione):
+              <br />• <em>Vitaminas:</em> regulan reacciones químicas, inmunidad, visión, coagulación y energía (ej. vitamina C en cítricos/pimentón; complejo B y especialmente <strong>B12</strong> en alimentación vegetal mediante suplementación o fortificados; vitamina D por exposición solar/suplementación).
+              <br />• <em>Minerales:</em> forman estructuras óseas y participan en la contracción muscular, transmisión nerviosa y transporte de oxígeno (ej. hierro en legumbres y hojas verdes junto a vitamina C; calcio en vegetales verdes, sésamo y bebidas fortificadas; magnesio, zinc y potasio en frutos secos, semillas, legumbres y frutas como el plátano).
+            </li>
+          </ul>
+        </div>
+
+        <!-- 5. Agua y mecanismos -->
+        <div class="card" style="background:#0d0b0a;">
+          <h3 style="color:var(--orange-bright); margin-bottom:8px;">5. ¿Por qué el agua es indispensable? Mecanismos fisiológicos</h3>
+          <p class="muted" style="line-height:1.65;">
+            El agua es el medio donde ocurren casi todas las reacciones bioquímicas del cuerpo. Sus mecanismos principales incluyen:
+            <strong>termorregulación</strong> (absorbe el calor generado al entrenar y lo disipa mediante la evaporación del sudor);
+            <strong>transporte y perfusión</strong> (mantiene el volumen plasmático de la sangre para llevar oxígeno y nutrientes al músculo y retirar metabolitos);
+            <strong>lubricación y amortiguación</strong> (forma parte del líquido sinovial que protege articulaciones, discos intervertebrales y tejidos);
+            <strong>función neuromuscular y renal</strong> (permite el equilibrio de electrolitos como sodio y potasio para que las neuronas y músculos se contraigan correctamente, y permite a los riñones filtrar y excretar desechos metabólicos).
+            Incluso una deshidratación leve (1–2% del peso corporal) deteriora la fuerza, la coordinación, el tiempo de reacción y la concentración.
+          </p>
+        </div>
+
+        <!-- 6. Metales pesados en agua (Cuenca de Santiago) -->
+        <div class="card" style="background:#0d0b0a;">
+          <h3 style="color:var(--orange-bright); margin-bottom:8px;">6. Arsénico, manganeso y cobre en el agua (contexto cuenca de Santiago)</h3>
+          <p class="muted" style="line-height:1.65; margin-bottom:8px;">
+            En diversas zonas de la cuenca de Santiago y Chile central, factores geológicos y actividad industrial/minera pueden elevar la presencia de ciertos metales y metaloides en fuentes de agua si no existe tratamiento adecuado. A exposiciones crónicas y en concentraciones elevadas:
+          </p>
+          <ul class="muted" style="padding-left:18px; line-height:1.65;">
+            <li><strong>Arsénico:</strong> Es un metaloide altamente tóxico en exposición prolongada. Altera la producción de energía celular (mitocondrial), aumenta el estrés oxidativo, daña vasos sanguíneos y sistema nervioso, provoca lesiones cutáneas y eleva el riesgo de enfermedades cardiovasculares y distintos tipos de cáncer. En el rendimiento físico reduce la capacidad aeróbica, favorece la fatiga temprana y entorpece la recuperación.</li>
+            <li><strong>Manganeso:</strong> Aunque en dosis mínimas es un micronutriente, en exceso y de forma crónica se acumula principalmente en el sistema nervioso central (neurotoxicidad), pudiendo provocar fatiga crónica, alteraciones motoras, temblores, problemas de memoria y concentración, afectando directamente la coordinación y el control motor al entrenar.</li>
+            <li><strong>Cobre:</strong> También esencial en trazas, pero en concentraciones elevadas irrita la mucosa gastrointestinal (náuseas, dolor abdominal, vómitos) y, ante exposición crónica excesiva, puede generar daño hepático y renal, estrés oxidativo e interferir con la absorción de otros minerales como el zinc.</li>
+          </ul>
+        </div>
+
+        <!-- 7. Quiénes pueden entrenar -->
+        <div class="card" style="background:#0d0b0a;">
+          <h3 style="color:var(--orange-bright); margin-bottom:8px;">7. ¿Quiénes pueden (y deben) entrenar?</h3>
+          <p class="muted" style="line-height:1.65;">
+            <strong>Todas las personas</strong>, desde la primera infancia hasta la vejez. Cada infancia es distinta: habrá niñas y niños que disfruten métodos más estructurados y estrictos, y otros que necesiten propuestas más explorativas y lúdicas. Niños, adolescentes, adultos jóvenes, adultos y personas mayores <strong>pueden y deben entrenar</strong>. Como ya definimos, el entrenamiento —estructurado, ordenado, orientado y con objetivos claros— mejora algún aspecto concreto del rendimiento humano y proyecta sus beneficios hacia la salud, la autonomía y la calidad de vida.
+          </p>
+        </div>
+
+        <!-- 8. Salud mental -->
+        <div class="card" style="background:#0d0b0a;">
+          <h3 style="color:var(--orange-bright); margin-bottom:8px;">8. Relevancia del entrenamiento de fuerza en la salud mental</h3>
+          <ul class="muted" style="padding-left:18px; line-height:1.65;">
+            <li><strong>Efectos agudos (inmediatos tras entrenar):</strong> liberación de endorfinas, dopamina, serotonina y noradrenalina; reducción temporal del estrés percibido y la rumiación mental; mejora del estado de ánimo, alerta cognitiva y sensación de eficacia personal.</li>
+            <li><strong>Efectos crónicos y a largo plazo:</strong> disminución sostenida de síntomas de ansiedad y depresión leve a moderada, mejor arquitectura del sueño, mayor neuroplasticidad (estimulada por factores como el BDNF), mejor regulación del eje del estrés (cortisol), aumento de la autoestima basada en capacidades reales y mayor resiliencia emocional frente a la frustración.</li>
+          </ul>
+        </div>
+
+        <!-- 9. Esteroides y sintéticos -->
+        <div class="card" style="background:#0d0b0a;">
+          <h3 style="color:var(--orange-bright); margin-bottom:8px;">9. ¿Qué sucede con los "suplementos" esteroides u otros sintéticos?</h3>
+          <p class="muted" style="line-height:1.65;">
+            A diferencia de suplementos con respaldo seguro (como proteína o creatina), los esteroides anabólico-androgénicos (EAA) y otros fármacos sintéticos buscan forzar resultados fuera de la fisiología normal.
+          </p>
+          <ul class="muted" style="padding-left:18px; line-height:1.65;">
+            <li><strong>"Pros" aparentes:</strong> aumento rápido de masa muscular, fuerza máxima y recuperación acelerada mientras se consumen.</li>
+            <li><strong>Contras físicas agudas y crónicas:</strong> supresión del eje hormonal propio, acné severo, caída del cabello, ginecomastia, disfunción eréctil o alteraciones menstruales, desequilibrio lipídico grave (baja HDL, sube LDL) e hipertensión arterial.</li>
+            <li><strong>Daño a órganos internos (difícil vuelta atrás):</strong> <em>hipertrofia cardíaca patológica</em> (el músculo del corazón se engrosa y se vuelve menos eficiente, aumentando el riesgo de infarto, arritmias y muerte súbita), toxicidad hepática y renal, y alteraciones en la estructura y conectividad del <strong>cerebro</strong>. Muchos de estos daños son parcialmente reversibles en el mejor de los casos, y en otros son permanentes.</li>
+            <li><strong>Efectos psicológicos agudos y crónicos:</strong> irritabilidad extrema, impulsividad, cambios bruscos de humor, dependencia psicológica, dismorfia corporal y, al suspenderlos, cuadros severos de ansiedad y depresión.</li>
+          </ul>
+        </div>
+
+        <!-- 10. Filosofía Experiencia Indómita -->
+        <div class="card" style="background:#0d0b0a;">
+          <h3 style="color:var(--orange-bright); margin-bottom:8px;">10. Cómo entrenamos en Experiencia Indómita</h3>
+          <p class="muted" style="line-height:1.65;">
+            En <strong>Experiencia Indómita</strong> te entrenamos <strong>con lo que tengas</strong>, ajustamos la propuesta <strong>para donde estés</strong> y entrenas a tu <strong>nivel, ritmo, exigencia, presión y gustos</strong>. Con esfuerzo, disciplina y consciencia de tu contexto, se puede lograr mucho sin necesitar el gimnasio más caro ni fórmulas mágicas.
+          </p>
+        </div>
+
+        <!-- 11. Efectos en el diario vivir y ocupaciones -->
+        <div class="card" style="background:#0d0b0a;">
+          <h3 style="color:var(--orange-bright); margin-bottom:8px;">11. Efectos en el diario vivir y tus ocupaciones</h3>
+          <ul class="muted" style="padding-left:18px; line-height:1.65;">
+            <li><strong>Mejor rendimiento físico y mayor capacidad de energía</strong> para sostener tu trabajo, estudios, familia y pasatiempos.</li>
+            <li><strong>Mejor capacidad de aprendizaje:</strong> no nos limitamos a movimientos cuadrados y repetitivos; trabajamos la exploración, el conocimiento y el desarrollo real de habilidades motrices.</li>
+            <li><strong>Exposición deliberada a estímulos</strong> para nutrir tu abanico motor y de sensaciones.</li>
+            <li><strong>Propiocepción real (sin aparatos farsantes como el bosu):</strong> desarrollamos el equilibrio, el control y la percepción corporal a partir de experiencias, desplazamientos y medios reales, no desde superficies inestables artificiales que poco se transfieren a la vida cotidiana.</li>
+            <li><strong>Más concentración, disciplina, compromiso, habilidades y fuerza</strong> transferibles a cada área de tu vida.</li>
+          </ul>
+        </div>
+
+        <!-- Descargo de responsabilidad al final -->
+        <div class="card" style="margin-top:16px; background:#0d0b0a; border: 1px dashed var(--orange);">
+          <h4 style="color:var(--orange-bright); margin-bottom:6px; font-family:'Space Grotesk', sans-serif;">Descargo de responsabilidad</h4>
+          <p class="muted">
+            Cualquier persona puede acceder a esta información y aprender a indagar y encontrarla; sin embargo, los <strong>profesionales del área</strong> tienen las herramientas y conocimientos para poder aplicarla de forma segura e individualizada. Se recomienda siempre contar con asesoría profesional.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TARJETAS -->
+    <section id="view-tarjetas" class="view">
+      <div class="grid-2">
+        <div class="shot-card">
+          <h4>Fuerza &gt; Peso</h4>
+          <p>La fuerza es mejor predictor de salud que el número en la balanza. No persigas ser liviano a costa de perder potencia.</p>
+          <div class="watermark">Experiencia Indómita - Dany.el.trainer</div>
+        </div>
+        <div class="shot-card">
+          <h4>Capacidad Extrema &amp; Vida</h4>
+          <p>Agilidad, toma de decisiones, frenar, aterrizar y absorber impactos te protegen hoy y en la vejez.</p>
+          <div class="watermark">Experiencia Indómita - Dany.el.trainer</div>
+        </div>
+        <div class="shot-card">
+          <h4>Flexibilidad Real</h4>
+          <p>No es estética: perder rangos articulares te vuelve rígido y frágil ante caídas cotidianas.</p>
+          <div class="watermark">Experiencia Indómita - Dany.el.trainer</div>
+        </div>
+        <div class="shot-card">
+          <h4>Saber vs. Constancia</h4>
+          <p>Constancia sin método no es lo mismo que criterio fundamentado. Entrena para no depender de nadie.</p>
+          <div class="watermark">Experiencia Indómita - Dany.el.trainer</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POLÍTICAS -->
+    <section id="view-politicas" class="view">
+      <div class="card card-accent">
+        <h2 class="comic-title">Políticas del Servicio</h2>
+        <h3 style="color:#ff8c1a; margin-top:12px;">Planes Personalizados</h3>
+        <p class="muted" style="margin-top:6px;">
+          • Ciclos de <strong>30 días corridos (excepto febrero)</strong>, iniciando con semana de evaluación y programación (lunes a domingo).<br />
+          • <strong>Las clases de personalizados no se pueden mover.</strong> Si excepcionalmente se llegase a reagendar, será en un día que le corresponda nuevamente o según disponibilidad de agenda del profesor, y deberá recuperarse <strong>durante el mismo mes o de manera online sincrónica</strong>.<br />
+          • Frecuencias semanales (1 persona): <strong>hasta 3 veces por semana</strong> en modalidad presencial y online sincrónica, aplicando <strong>descuento de 0.1 (10%) al valor de la clase</strong> desde 2x/sem.<br />
+          • Enfoque en disciplina específica (acrobacias, breaking, calistenia, circo, etc.): suma <strong>$5.000 adicional</strong> al plan (asincrónico, sincrónico o presencial).<br />
+          • Continuidad: avisar baja con al menos <strong>2 semanas de anticipación</strong>; si no, se solicita el <strong>50% del valor del plan</strong> por planificación y seguimiento.
+        </p>
+        <h3 style="color:#ff8c1a; margin-top:14px;">Planes Grupales y Talleres (Calistenia / Acrobacias / Breaking)</h3>
+        <p class="muted" style="margin-top:6px;">
+          • La mensualidad cubre <strong>4 clases de corrido</strong> con una ventana máxima de <strong>40 días</strong> para ocuparlas.<br />
+          • Si faltas a una clase, <strong>esa clase se pierde</strong>.<br />
+          • Si hay suspensión por parte del profesor, <strong>esa clase se recupera</strong>.<br />
+          • En fines de semana con festividades importantes (Navidad, Año Nuevo, 18 de septiembre, etc.), las clases pueden ser recuperadas salvo que se agende otro día.<br />
+          • <strong>No hay reembolsos:</strong> no somos banco para guardar dinero; si pagas, es para ocupar tus clases dentro del periodo establecido.
+        </p>
+        <h3 style="color:#ff8c1a; margin-top:14px;">Clases Sueltas y Workshops</h3>
+        <p class="muted" style="margin-top:6px;">• Requieren transferencia o depósito del <strong>100% previo</strong> a la sesión.</p>
+      </div>
+    </section>
+
+    <!-- ¡PREGÚNTAME! -->
+    <section id="view-preguntame" class="view">
+      <div class="card card-accent">
+        <h2 class="comic-title">¡Pregúntame!</h2>
+        <p class="muted">Escríbeme como hablas en WhatsApp (sin tildes ni "¿"). Recuerdo tu comuna, frecuencia, modalidad y disciplina si haces preguntas de seguimiento.</p>
+        <div class="quick-prompts">
+          <button onclick="quickAsk('soy de santiago centro y quiero acrobacias 2 veces por semana')">Santiago Centro + Acrobacias 2x</button>
+          <button onclick="quickAsk('vivo en la jose maria caro, cuanto me queda 3 veces por semana presencial?')">José María Caro + 3x</button>
+          <button onclick="quickAsk('home gym')">Home Gym</button>
+          <button onclick="quickAsk('se pueden mover o reagendar las clases personalizadas?')">Reagendar</button>
+          <button onclick="quickAsk('como funcionan los reembolsos en grupales?')">Reembolsos grupales</button>
+        </div>
+        <div id="chat" class="chat-box">
+          <div class="msg bot">
+            Hola. Antes de cotizar o si ya tienes una idea, dime: <strong>¿qué disciplina te gustaría aprender de las que ofrezco aquí?</strong> (Fuerza/Calistenia, Acrobacias, Breaking, Circo, Control Motor o Movilidad). También puedes preguntarme por Home Gym, traslados, precios, políticas o la rutina básica.
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <input id="chat-in" class="input" placeholder="Ej: vivo en san miguel y quiero breaking 2 veces por semana" onkeydown="if(event.key==='Enter')askBot()" />
+          <button class="btn btn-orange" onclick="askBot()">Enviar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTAR -->
+    <section id="view-contactar" class="view">
+      <div class="card card-accent">
+        <h2 class="comic-title">Contactar</h2>
+        <p class="muted" style="margin-bottom:10px;">Solo reales interesados.</p>
+        <div class="grid-2">
+          <input id="c-name" class="input" placeholder="Tu nombre" />
+          <input id="c-plan" class="input" value="Personalizado Online Asincrónico" />
+        </div>
+        <div id="presencial-box" class="card" style="margin-top:12px; background:#0d0b0a;">
+          <h3>Ubicación para servicio presencial / suelta</h3>
+          <input id="c-addr" class="input" placeholder="Ej: Lo Espejo / José María Caro, o Metro El Parrón" oninput="estimateExtra()" />
+          <div id="extra-preview" class="muted" style="margin-top:6px;">Estimado traslado: evaluar según tabla.</div>
+        </div>
+        <button class="btn btn-wa" style="margin-top:12px;" onclick="sendWA()"><i class="fab fa-whatsapp"></i> Ir a WhatsApp</button>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer-nav">
+    <a href="https://www.youtube.com/@danieltrainer6130" target="_blank">YouTube 1</a>
+    <a href="https://www.youtube.com/@daniijacky" target="_blank">YouTube 2</a>
+    <a href="https://www.instagram.com/dany.el.trainer/" target="_blank">@dany.el.trainer</a>
+    <a href="https://danyeltrainer.github.io/DILO-CON-MOVIMIENTO/" target="_blank">Dilo Con Movimiento</a>
   </footer>
-</main>
 
-<script>
-  function toggleSection(id) {
-    const el = document.getElementById(id);
-    if (el.style.display === "none" || el.style.display === "") {
-      el.style.display = "block";
-    } else {
-      el.style.display = "none";
+  <script>
+    const FALLBACK_ZONAS = [
+      { nombre: 'El Bosque', sector: 'Base operativa', medio: 'Base', extra: 0, extra_label: '$0', tier: 'dentro', aliases: ['el bosque','bosque','santa laura','p29','altura 29'] },
+      { nombre: 'San Miguel', sector: 'Hasta límite ciclable', medio: 'Bicicleta', extra: 2000, extra_label: '$2.000', tier: 'dentro', aliases: ['san miguel','smiguel','el llano'] },
+      { nombre: 'San Bernardo (Plaza / alrededores)', sector: 'Casco central', medio: 'Bicicleta', extra: 2000, extra_label: '$2.000', tier: 'dentro', aliases: ['san bernardo','san bdo','plaza san bernardo'] },
+      { nombre: 'San Bernardo (Nos / sectores lejanos)', sector: 'Extendido', medio: 'Traslado', extra: 3000, extra_label: '$3.000', tier: 'dentro', aliases: ['nos','plaza sur'] },
+      { nombre: 'La Cisterna (Gran Av. 1–2 km)', sector: 'Cercanía eje Gran Avenida', medio: 'Traslado', extra: 2000, extra_label: '$2.000', tier: 'dentro', aliases: ['la cisterna','cisterna','intermodal'] },
+      { nombre: 'La Cisterna (>2 km Gran Av.)', sector: 'Alejado del eje', medio: 'Traslado', extra: 3000, extra_label: '$3.000', tier: 'dentro', aliases: ['cisterna lejos'] },
+      { nombre: 'Metro El Parrón (1–2 km)', sector: 'Radio estación', medio: 'Metro', extra: 2000, extra_label: '$2.000', tier: 'dentro', aliases: ['el parron','parron','metro parron'] },
+      { nombre: 'San Ramón', sector: 'Comuna vecina', medio: 'Traslado', extra: 3000, extra_label: '$3.000', tier: 'dentro', aliases: ['san ramon','sn ramon'] },
+      { nombre: 'La Pintana (general)', sector: 'Resto de la comuna', medio: 'Traslado', extra: 3000, extra_label: '$3.000', tier: 'dentro', aliases: ['la pintana','pintana'] },
+      { nombre: 'La Pintana (Lo Blanco / El Mariscal)', sector: 'Acceso difícil', medio: 'Traslado especial', extra: 5000, extra_label: '$5.000', tier: 'dentro', aliases: ['lo blanco','el mariscal','mariscal'] },
+      { nombre: 'Puente Alto (Gabriela/Acceso Sur – Gabriela/Vicuña)', sector: 'Tramo acotado', medio: 'Traslado', extra: 5000, extra_label: '$5.000', tier: 'dentro', aliases: ['puente alto','pte alto','gabriela','acceso sur'] },
+      { nombre: 'San Joaquín (Santa Rosa 1–2 km)', sector: 'Tramo sur-oriente', medio: 'Traslado', extra: 4000, extra_label: '$4.000', tier: 'dentro', aliases: ['san joaquin santa rosa'] },
+      { nombre: 'Metro San Joaquín (1–2 km)', sector: 'Radio estación', medio: 'Metro', extra: 3000, extra_label: '$3.000', tier: 'dentro', aliases: ['metro san joaquin','san joaquin'] },
+      { nombre: 'Lo Espejo (Municipalidad 1–2 km)', sector: 'Entorno cívico', medio: 'Traslado', extra: 3000, extra_label: '$3.000', tier: 'dentro', aliases: ['lo espejo','muni lo espejo','plaza san lucas'] },
+      { nombre: 'Lo Espejo (José María Caro / otros sectores)', sector: 'Otros sectores', medio: 'Traslado', extra: 4000, extra_label: '$4.000', tier: 'dentro', aliases: ['jose maria caro','maria caro','la caro','jmc'] },
+      { nombre: 'Quinta Normal (Metro 1–2 km)', sector: 'Radio estación', medio: 'Metro', extra: 3000, extra_label: '$3.000', tier: 'dentro', aliases: ['quinta normal','qta normal'] },
+      { nombre: 'Metro Parque Bustamante (1–2 km)', sector: 'Radio estación', medio: 'Metro', extra: 3000, extra_label: '$3.000', tier: 'dentro', aliases: ['bustamante','parque bustamante'] },
+      { nombre: 'Santiago Centro', sector: 'Evaluar tramo exacto', medio: 'Metro / Por confirmar', extra: null, extra_label: 'Por confirmar', tier: 'ampliada', aliases: ['santiago centro','stgo centro','centro','santa lucia','plaza de armas'] },
+      { nombre: 'Pedro Aguirre Cerda', sector: 'Evaluar tramo exacto', medio: 'Traslado / Por confirmar', extra: null, extra_label: 'Por confirmar', tier: 'ampliada', aliases: ['pedro aguirre cerda','pac','lo valledor'] },
+      { nombre: 'Cerrillos', sector: 'Evaluar tramo exacto', medio: 'Traslado / Por confirmar', extra: null, extra_label: 'Por confirmar', tier: 'ampliada', aliases: ['cerrillos'] },
+      { nombre: 'Macul', sector: 'Evaluar tramo exacto', medio: 'Metro / Por confirmar', extra: null, extra_label: 'Por confirmar', tier: 'ampliada', aliases: ['macul'] },
+      { nombre: 'Ñuñoa', sector: 'Evaluar tramo exacto', medio: 'Metro / Por confirmar', extra: null, extra_label: 'Por confirmar', tier: 'ampliada', aliases: ['nunoa','ñuñoa'] },
+      { nombre: 'La Florida', sector: 'Evaluar tramo exacto', medio: 'Metro / Por confirmar', extra: null, extra_label: 'Por confirmar', tier: 'ampliada', aliases: ['la florida','florida'] },
+      { nombre: 'Maipú', sector: 'Fuera de radio habitual', medio: 'Evaluar traslado / Online', extra: null, extra_label: 'Por confirmar', tier: 'ampliada', aliases: ['maipu','maipú'] },
+      { nombre: 'Providencia', sector: 'Fuera de radio habitual', medio: 'Metro / Por confirmar', extra: null, extra_label: 'Por confirmar', tier: 'ampliada', aliases: ['providencia','baquedano','tobalaba'] },
+      { nombre: 'Las Condes', sector: 'Fuera de radio habitual', medio: 'Online recomendado / Cotizar', extra: null, extra_label: 'Por confirmar', tier: 'ampliada', aliases: ['las condes','manquehue','escuela militar'] }
+    ];
+
+    let ZONAS = FALLBACK_ZONAS;
+
+    const ROUTINE_ROWS = [
+      ['Push up', '10–15', '10–15', '12–18', '12–18'],
+      ['Caminatas en plancha (Walkout)', '5–10', '5–10', '10–15', '10–15'],
+      ['Estocadas', '10–20', '10–20', '20–30', '20–30'],
+      ['Elevaciones tibiales en pared', '10–15', '10–15', '20–25', '20–25'],
+      ['Pogos o rebotes', '5–10', '5–10', '10–15', '10–15'],
+      ['Abdominales crunch', '15–30', '15–30', '25–50', '25–50']
+    ];
+
+    const DISC_SURCHARGE = 5000;
+    let currentTempFeel = null;
+    const chatState = { lastZone: null, lastFreq: null, lastDisc: null, lastMode: null };
+
+    async function loadZonas() {
+      try {
+        const res = await fetch('./zonas-v3.json');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data.zonas) && data.zonas.length) {
+          ZONAS = data.zonas;
+          renderDistTable();
+        }
+      } catch {}
     }
-  }
 
-  function enviarPlanWhatsApp(plan) {
-    let nombre = document.getElementById('cliente-nombre').value.trim();
-    let comuna = document.getElementById('cliente-comuna').value.trim();
-    
-    if (nombre === "" || comuna === "") {
-      alert("Por favor, ingresa tu Nombre y Comuna en el 'Paso 1' antes de elegir un plan.");
-      document.getElementById('datos-contacto-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
+    function go(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + id).classList.add('active');
+      document.querySelectorAll('.hero-btn, .chip-btn').forEach(b => b.classList.toggle('active', b.dataset.view === id));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    let mensaje = `Hola Daniel! Me interesa el plan ${plan}. Mi nombre es ${nombre} y soy de la comuna ${comuna}.`;
-    window.open(`https://wa.me/56935541341?text=${encodeURIComponent(mensaje)}`, '_blank');
-  }
-
-  function enviarTallerWhatsApp(taller) {
-    let nombre = document.getElementById('cliente-nombre').value.trim();
-    let comuna = document.getElementById('cliente-comuna').value.trim();
-    if (nombre === "") nombre = "[Tu Nombre]";
-    if (comuna === "") comuna = "[Tu Comuna]";
-
-    let mensaje = `Hola Daniel! Quiero consultar/inscribirme en el ${taller}. Mi nombre es ${nombre} y soy de la comuna ${comuna}.`;
-    window.open(`https://wa.me/56935541341?text=${encodeURIComponent(mensaje)}`, '_blank');
-  }
-
-  function toggleBodyweightField() {
-    const tipo = document.getElementById('rm-ejercicio').value;
-    document.getElementById('group-bw').style.display = tipo === 'bw' ? 'block' : 'none';
-  }
-
-  function calcularRM() {
-    const tipo = document.getElementById('rm-ejercicio').value;
-    const pesoExterno = parseFloat(document.getElementById('rm-peso').value) || 0;
-    const reps = parseInt(document.getElementById('rm-reps').value);
-    const bw = parseFloat(document.getElementById('rm-bw').value) || 0;
-    const resDiv = document.getElementById('rm-resultado');
-
-    if (reps <= 0 || (pesoExterno === 0 && tipo !== 'bw')) { alert("Ingresa datos válidos."); return; }
-    let pesoTotal = tipo === 'bw' ? (pesoExterno + bw) : pesoExterno;
-    if(tipo === 'bw' && bw <= 0) { alert("Ingresa tu peso corporal para dominadas/dips."); return; }
-
-    let rmEpley = pesoTotal * (1 + 0.0333 * reps);
-    let rmMostrar = tipo === 'bw' ? (rmEpley - bw) : rmEpley;
-
-    resDiv.style.display = 'block';
-    let advertencia = reps > 10 ? '<br><span style="color:#ffaa66; font-size:0.8rem;">⚠️ >10 reps: Cálculo menos preciso.</span>' : '';
-    if(tipo === 'wl') advertencia += '<br><span style="color:#ffaa66; font-size:0.8rem;">⚠️ Halterofilia: RM técnico con margen de error.</span>';
-
-    if (tipo === 'bw') {
-      resDiv.innerHTML = `<span style="font-size:2rem; color:#00f0ff;">+${rmMostrar.toFixed(1)} kg</span><br><span style="font-size:0.9rem; color:#9ca3af;">(Lastre máximo estimado)</span>${advertencia}`;
-    } else {
-      resDiv.innerHTML = `<span style="font-size:2rem; color:#00f0ff;">${rmMostrar.toFixed(1)} kg</span><br><span style="font-size:0.9rem; color:#9ca3af;">Tu 1RM Estimado</span>${advertencia}`;
+    function openInquiry(plan) {
+      document.getElementById('c-plan').value = plan;
+      estimateExtra();
+      go('contactar');
     }
-  }
 
-  function calcularMacros() {
-    const peso = parseFloat(document.getElementById('mac-peso').value);
-    const altura = parseFloat(document.getElementById('mac-altura').value);
-    const edad = parseInt(document.getElementById('mac-edad').value);
-    const act = parseFloat(document.getElementById('mac-actividad').value);
-    const resDiv = document.getElementById('mac-resultado');
-
-    if (peso > 0 && altura > 0 && edad > 0) {
-      let bmr = (10 * peso) + (6.25 * altura) - (5 * edad) + 5;
-      const tdee = bmr * act;
-      const calcs = (cals) => ({ c: Math.round(cals), p: Math.round(peso*2), f: Math.round(peso*1), cb: Math.round((cals - (peso*8 + peso*9))/4) });
-      
-      let mant = calcs(tdee), def = calcs(tdee - 400), sur = calcs(tdee + 300);
-      resDiv.style.display = 'block';
-      resDiv.innerHTML = `
-        <div style="margin-bottom: 12px; border-bottom: 1px solid #2a2e3f;">
-          <strong style="color:#00f0ff;">⚖️ Mantenimiento: ${mant.c} kcal</strong><br><span style="color:#9ca3af;">Pro: ${mant.p}g | Gra: ${mant.f}g | Car: ${mant.cb}g</span>
-        </div>
-        <div style="margin-bottom: 12px; border-bottom: 1px solid #2a2e3f;">
-          <strong style="color:#ffaa66;">🔻 Déficit: ${def.c} kcal</strong><br><span style="color:#9ca3af;">Pro: ${def.p}g | Gra: ${def.f}g | Car: ${def.cb}g</span>
-        </div>
-        <div>
-          <strong style="color:#25D366;">🔺 Volumen: ${sur.c} kcal</strong><br><span style="color:#9ca3af;">Pro: ${sur.p}g | Gra: ${sur.f}g | Car: ${sur.cb}g</span>
-        </div>
-      `;
-    } else { alert("Completa todos los datos."); }
-  }
-
-  function calcularHidratacion() {
-    const peso = parseFloat(document.getElementById('hid-peso').value);
-    const horas = parseFloat(document.getElementById('hid-horas').value) || 0;
-    const tempMultiplicador = parseFloat(document.getElementById('hid-temp').value);
-    const climaExtra = parseFloat(document.getElementById('hid-clima').value);
-    const resDiv = document.getElementById('hid-resultado');
-    const factoresDiv = document.getElementById('hid-factores');
-
-    if (peso > 0) {
-      let aguaBase = peso * 35;
-      let aguaActividad = horas * 500;
-      let total = (aguaBase + aguaActividad) * tempMultiplicador + climaExtra;
-      let litros = (total / 1000).toFixed(2);
-
-      resDiv.style.display = 'block';
-      factoresDiv.style.display = 'block';
-      resDiv.innerHTML = `
-        <span style="font-size:2rem; color:#00f0ff; font-weight: 800;">~${litros} Litros</span><br>
-        <span style="font-size:0.9rem; color:#9ca3af;">Estimación diaria recomendada (Agua o infusiones)</span>
-      `;
-    } else {
-      alert("Por favor, ingresa al menos tu peso.");
+    function norm(s) {
+      return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[¿?¡!.,;:()]/g, ' ').replace(/(.)\1+/g, '$1').replace(/\s+/g, ' ').trim();
     }
-  }
-</script>
+
+    function clp(n) { return '$' + Math.round(n).toLocaleString('es-CL'); }
+
+    // Fórmula solicitada: para 2x y 3x aplica valor clase menos 0.1 (10%) del valor clase
+    function calcPlanBase(mode, freq) {
+      const f = Math.min(Math.max(freq || 1, 1), 3);
+      if (mode === 'asinc' || mode === 'online') return 45000;
+      if (mode === 'sinc') {
+        const unit = 45000;
+        return f === 1 ? unit : Math.round((unit * 0.9) * f);
+      }
+      const unit = 55000;
+      return f === 1 ? unit : Math.round((unit * 0.9) * f);
+    }
+
+    function findZoneSmart(text) {
+      const n = norm(text);
+      let best = null;
+      let bestLen = 0;
+      for (const z of ZONAS) {
+        const candidates = [z.nombre, ...(z.aliases || [])];
+        for (const c of candidates) {
+          const nc = norm(c);
+          if (nc.length >= 3 && n.includes(nc) && nc.length > bestLen) {
+            best = z;
+            bestLen = nc.length;
+          }
+        }
+      }
+      return best;
+    }
+
+    function extractFrequency(n) {
+      if (/\b(4|cuatro)\s*(veces|x|dias?)\b/.test(n)) return 4;
+      if (/\b(3|tres)\s*(veces|x|dias?)\b/.test(n)) return 3;
+      if (/\b(2|dos)\s*(veces|x|dias?)\b/.test(n)) return 2;
+      if (/\b(1|una|un)\s*(vez|x|dia)\b/.test(n)) return 1;
+      return null;
+    }
+
+    function extractDiscipline(n) {
+      if (/acrob|handstand|volteo|pino/.test(n)) return 'Acrobacias';
+      if (/break|bboy|bgirl|powermove|toprock/.test(n)) return 'Breaking';
+      if (/calist|dominada|barra|fondo/.test(n)) return 'Calistenia';
+      if (/circo|cuerpo|dominio/.test(n)) return 'Circo';
+      if (/movil|flex/.test(n)) return 'Movilidad';
+      if (/control motor|psicomot/.test(n)) return 'Control motor';
+      return null;
+    }
+
+    function renderDistTable() {
+      const q = norm(document.getElementById('dist-q').value);
+      const rows = ZONAS.filter(z => norm(z.nombre + ' ' + z.sector + ' ' + z.medio + ' ' + (z.aliases || []).join(' ')).includes(q));
+      const body = document.getElementById('dist-body');
+      if (!rows.length) {
+        body.innerHTML = `<tr><td colspan="3" class="muted">No encontré esa zona en la tabla base. Escríbeme en <strong>Contactar</strong> para evaluar traslado especial o entrenar en modalidad <strong>Online</strong>.</td></tr>`;
+        return;
+      }
+      body.innerHTML = rows.map(z => `<tr>
+        <td>${z.nombre}<div class="muted" style="font-size:0.78rem;">${z.sector}</div></td>
+        <td>${z.medio}</td>
+        <td><strong>${z.extra_label}</strong></td>
+      </tr>`).join('');
+    }
+
+    function estimateExtra() {
+      const plan = norm(document.getElementById('c-plan').value);
+      const box = document.getElementById('presencial-box');
+      const isPres = plan.includes('presencial') || plan.includes('mixto') || plan.includes('workshop') || plan.includes('home gym');
+      box.style.display = isPres ? 'block' : 'none';
+      if (!isPres) return;
+      const hit = findZoneSmart(document.getElementById('c-addr').value);
+      document.getElementById('extra-preview').textContent = hit
+        ? `Estimado para ${hit.nombre} (${hit.medio}): ${hit.extra_label}.`
+        : 'Ingresa tu comuna o referencia de Metro/bici para estimar (o consulta si está fuera del radio).';
+    }
+
+    function recommendPlan() {
+      const time = document.getElementById('q-time').value;
+      const exp = document.getElementById('q-exp').value || 'sin detalle';
+      const skills = ['sk-push','sk-sq','sk-pistol','sk-pull','sk-jump'].map(id => +document.getElementById(id).value);
+      const avg = skills.reduce((a,b) => a+b, 0) / skills.length;
+      const rec = time === 'fixed' ? 'Online Sincrónico' : 'Online Asincrónico (tu mejor opción)';
+      const reason = time === 'flex'
+        ? 'Necesitas autonomía horaria y hasta 4 días/semana sin subir el valor.'
+        : 'Tienes bloques fijos y aprovechas corrección en vivo (hasta 3x/sem).';
+      const out = document.getElementById('q-result');
+      out.style.display = 'block';
+      out.innerHTML = `<strong>Sugerencia: ${rec}</strong><p class="muted" style="margin-top:6px;">${reason} Base técnica actual: ${avg < 0.8 ? 'en construcción (prioriza método antes que fallo)' : 'intermedia/avanzada'}. Contexto: ${exp}.</p><button class="btn btn-orange" style="margin-top:8px;" onclick="openInquiry('${rec}')">Tomar este plan</button>`;
+    }
+
+    function syncWeight(val) { localStorage.setItem('indomita_weight', val); }
+
+    function runMacros() {
+      const w = +document.getElementById('shared-weight').value;
+      const h = +document.getElementById('calc-height').value;
+      const a = +document.getElementById('calc-age').value;
+      const f = +document.getElementById('calc-act').value;
+      const c = +document.getElementById('bio-sex').value;
+      if (!w || !h || !a) {
+        document.getElementById('macro-out').innerHTML = 'Completa peso, estatura y edad.';
+        return;
+      }
+      const kcal = Math.round(((10 * w) + (6.25 * h) - (5 * a) + c) * f);
+      document.getElementById('macro-out').innerHTML = `Estimación orientativa: <strong>${kcal} kcal</strong> · Proteína ref: ~${Math.round(w*1.8)}g · Grasas ref: ~${Math.round(w*0.85)}g.`;
+    }
+
+    async function fetchWeatherByText() {
+      const place = (document.getElementById('city-input').value || '').trim();
+      if (!place) return;
+      const box = document.getElementById('weather-box');
+      box.textContent = 'Buscando sensación térmica...';
+      try {
+        const gRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(place + ' Santiago Chile')}&count=1&language=es&format=json`);
+        const gData = await gRes.json();
+        if (!gData.results || !gData.results.length) {
+          box.textContent = 'No encontré ese sector exacto; prueba con el nombre de tu comuna (ej: Ñuñoa, Maipú, La Florida).';
+          return;
+        }
+        const { latitude, longitude, name } = gData.results[0];
+        const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,apparent_temperature`);
+        const wData = await wRes.json();
+        currentTempFeel = wData.current.apparent_temperature;
+        box.textContent = `${name}: ${wData.current.temperature_2m}°C · Sensación térmica: ${currentTempFeel}°C`;
+      } catch {
+        box.textContent = 'Sin conexión al clima en vivo; usa el cálculo base de agua.';
+      }
+    }
+
+    function runWater() {
+      const w = +document.getElementById('shared-weight').value || 70;
+      const hrs = +document.getElementById('water-hrs').value || 0;
+      const heatMult = currentTempFeel !== null ? (currentTempFeel > 26 ? 1.2 : currentTempFeel < 14 ? 0.95 : 1.05) : 1.05;
+      const ml = Math.round(((w * 35) + (hrs * 500)) * heatMult);
+      const liters = (ml / 1000).toFixed(2);
+      const bottles900 = (ml / 900).toFixed(1);
+      const cups200 = Math.round(ml / 200);
+      document.getElementById('water-out').innerHTML = `Sugerencia: <strong>${liters} L</strong> ≈ <strong>${bottles900} botellas de 900 cc</strong> o <strong>${cups200} vasos de 200 cc</strong> aprox.`;
+    }
+
+    function renderRoutine() {
+      const saved = JSON.parse(localStorage.getItem('indomita_basic_routine') || '{}');
+      document.getElementById('routine-body').innerHTML = ROUTINE_ROWS.map((row, ri) => {
+        const [ex, ...weeks] = row;
+        return `<tr>
+          <td><strong>${ex}</strong></td>
+          ${weeks.map((reps, wi) => {
+            const key = `${ri}_${wi}`;
+            return `<td><label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" ${saved[key] ? 'checked' : ''} onchange="saveRoutine('${key}', this.checked)" />
+              <span>${reps}</span>
+            </label></td>`;
+          }).join('')}
+        </tr>`;
+      }).join('');
+    }
+    function saveRoutine(k, v) {
+      const saved = JSON.parse(localStorage.getItem('indomita_basic_routine') || '{}');
+      saved[k] = v;
+      localStorage.setItem('indomita_basic_routine', JSON.stringify(saved));
+    }
+
+    function quickAsk(text) {
+      document.getElementById('chat-in').value = text;
+      askBot();
+    }
+
+    function askBot() {
+      const inp = document.getElementById('chat-in');
+      const q = inp.value.trim();
+      if (!q) return;
+      const box = document.getElementById('chat');
+      box.innerHTML += `<div class="msg user">${q}</div>`;
+      inp.value = '';
+      const n = norm(q);
+
+      const zoneHit = findZoneSmart(n);
+      const freq = extractFrequency(n);
+      const disc = extractDiscipline(n);
+      const asksAsinc = /asincron/.test(n);
+      const asksSinc = /sincron|meet|vivo/.test(n);
+      const asksOnline = /online|remoto|distancia/.test(n) || asksAsinc || asksSinc;
+      const asksPres = /presencial|domicilio|casa|terreno|en persona/.test(n);
+
+      if (zoneHit) chatState.lastZone = zoneHit;
+      if (freq) chatState.lastFreq = freq;
+      if (disc) chatState.lastDisc = disc;
+      if (asksAsinc) chatState.lastMode = 'asinc';
+      else if (asksSinc) chatState.lastMode = 'sinc';
+      else if (asksOnline && !asksPres) chatState.lastMode = 'online';
+      else if (asksPres) chatState.lastMode = 'pres';
+
+      const asksQuote = /personaliz|plan|cuanto me sale|cuanto sale|cuanto me queda|en cuanto|valor|precio|total/.test(n) || !!zoneHit || !!freq || !!disc;
+      let ans = '';
+
+      if (/home gym|funcional integro|prevencion de caidas|metabolica/.test(n)) {
+        ans = 'El <strong>Home Gym (Funcional Íntegro)</strong> está a la altura del 29 de Gran Avenida. Se entrena fuerza, acrobacias, breaking, circo, prevención de caídas y enfermedades metabólicas. Tiene <strong>cupos limitados</strong>: consulta por interno y estate atent@ al WhatsApp de avisos e Instagram <strong>@dany.el.trainer</strong>.';
+      } else if (/mover|reagendar|cambiar dia|recuperar.*personaliz/.test(n)) {
+        ans = 'Las clases de personalizados <strong>no se pueden mover</strong>. Si excepcionalmente se reagenda, será en un día que te corresponda nuevamente o según la agenda del profesor, y debe recuperarse <strong>durante el mismo mes o de manera online sincrónica</strong>.';
+      } else if (/reembolso|devolucion|banco|devuelv/.test(n)) {
+        ans = 'No hay reembolsos: no somos banco para guardar dinero; si pagas es para ocupar tus clases dentro del periodo establecido.';
+      } else if (/febrero|30 dias|evalua/.test(n)) {
+        ans = 'Los personalizados duran 30 días corridos (excepto febrero), iniciando con semana de evaluación y programación (lunes a domingo).';
+      } else if (/baja|50|continu|cancel/.test(n)) {
+        ans = 'En planes continuos se avisa con al menos 2 semanas de anticipación si no sigues; de lo contrario se solicita el 50% del valor del plan.';
+      } else if (/suelta|15000|12000/.test(n)) {
+        ans = 'Clase suelta presencial $15.000 (+ traslado si aplica) y online $12.000. Se transfiere el 100% antes de la sesión.';
+      } else if (/grupal|4 clases|40 dias|festiv|navidad|18/.test(n) && !asksQuote) {
+        ans = 'Los planes grupales son 1 vez por semana e incluyen 4 clases corridas (ventana máxima de 40 días). Breaking $4.000, Acrobacias $5.000/$18.000 mes, Calistenia $4.000/$18.000 mes. Si faltas se pierde; si suspende el profe se recupera.';
+      } else if (/rutina|basica|cluster|descanso|rpe|rir/.test(n)) {
+        ans = 'La Rutina Básica dura 4 semanas con tabla de seguimiento local. Descansos mínimos de 1:30 min (3–5 min cerca/al fallo). Si estás partiendo, evita el fallo (RPE 7–9 / RIR 3–0).';
+      } else if (/agua|botella|vaso|garbanzo|receta|nutri/.test(n)) {
+        ans = 'En Nutrición tienes calculadora de agua en botellas de 900 cc / vasos de 200 cc y la tarjeta con la receta de Garbanzos Chilenos. Para asesoría clínica siempre recomiendo nutricionista.';
+      } else if (asksQuote) {
+        const rawFreq = chatState.lastFreq || 1;
+        const f = Math.min(rawFreq, 3);
+        const discName = chatState.lastDisc;
+        const dExtra = discName ? DISC_SURCHARGE : 0;
+        const dNote = discName ? ` (incluye +${clp(DISC_SURCHARGE)} por enfoque en ${discName})` : '';
+        const mode = chatState.lastMode || 'pres';
+        const z = chatState.lastZone;
+        const freqCapNote = (rawFreq > 3 && mode !== 'asinc' && mode !== 'online') ? ' <em>(Nota: máximo 3x/semana por persona en vivo/presencial).</em>' : '';
+
+        if (mode === 'asinc' || mode === 'online') {
+          const total = calcPlanBase('asinc', rawFreq) + dExtra;
+          ans = `En modalidad Online Asincrónico (hasta 4 días/sem), te queda en <strong>${clp(total)}/mes</strong>${dNote} y no suma traslado${z ? ` aunque vivas en ${z.nombre}` : ''}.${discName ? '' : ' Si quieres enfocarlo en alguna disciplina (acrobacias, breaking, calistenia, circo), suma $5.000.'}`;
+        } else if (mode === 'sinc') {
+          const total = calcPlanBase('sinc', f) + dExtra;
+          ans = `En Online Sincrónico (${f}x/sem${f >= 2 ? ', con -10% valor clase' : ''}) te queda en <strong>${clp(total)}/mes</strong>${dNote} sin traslado.${freqCapNote}`;
+        } else {
+          const base = calcPlanBase('pres', f) + dExtra;
+          if (z && z.tier === 'dentro' && typeof z.extra === 'number') {
+            ans = `Para <strong>${z.nombre}</strong> (${z.medio}, ${z.extra_label} traslado) + Personalizado Presencial ${f}x/sem${f >= 2 ? ' (-10% valor clase)' : ''} (${clp(base)}${dNote}), te queda en <strong>${clp(base + z.extra)}/mes</strong>.${freqCapNote}`;
+          } else if (z) {
+            ans = `<strong>${z.nombre}</strong> está en zona ampliada (${z.medio}). Base Presencial ${f}x/sem: <strong>${clp(base)}</strong>${dNote}, pero el traslado exacto se confirma por WhatsApp. También tienes Online Asincrónico desde $45.000 (+ $5.000 si es disciplina) sin traslado.${freqCapNote}`;
+          } else {
+            ans = `Base Presencial ${f}x/sem: <strong>${clp(base)}</strong>${dNote} (+ traslado) o Online Asincrónico: <strong>${clp(45000 + dExtra)}</strong> (hasta 4x/sem). Dime tu comuna y <strong>qué disciplina te gustaría aprender</strong> para darte el total exacto.`;
+          }
+        }
+      } else {
+        ans = 'Cuéntame, <strong>¿qué disciplina te gustaría aprender?</strong> (Acrobacias, breaking, calistenia, circo, movilidad o preparación física). También puedes escribir tu comuna, frecuencia (hasta 3x/sem presencial/online sincrónico) o consultar por el Home Gym.';
+      }
+
+      box.innerHTML += `<div class="msg bot">${ans}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendWA() {
+      const name = document.getElementById('c-name').value || 'Sin nombre';
+      const plan = document.getElementById('c-plan').value;
+      const addr = document.getElementById('c-addr').value;
+      const txt = `Hola Daniel, soy real interesado. Nombre: ${name} | Servicio: ${plan}${addr ? ' | Sector: ' + addr : ''}`;
+      window.open(`https://wa.me/56935541341?text=${encodeURIComponent(txt)}`, '_blank');
+    }
+
+    const wSaved = localStorage.getItem('indomita_weight');
+    if (wSaved) document.getElementById('shared-weight').value = wSaved;
+    renderDistTable();
+    renderRoutine();
+    loadZonas();
+  </script>
 </body>
 </html>
